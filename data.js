@@ -1,0 +1,372 @@
+/* Hold Fast — exercise library and weekly plan. */
+const LEVEL_NAMES = ["Starter", "Standard", "Strong", "Beast"];
+
+const EX = {
+  warmup: {
+    name: "Warm-up", icon: "🔥", type: "flow", muscles: "Wrists · shoulders · hips",
+    steps: [
+      { name: "Arm circles", secs: 30, cue: "Big circles, 15 forward then 15 back." },
+      { name: "Wrist rolls & rocks", secs: 30, cue: "Hands on the floor, gently rock forward and back over your wrists." },
+      { name: "Cat–cow", secs: 30, cue: "On hands and knees, round your back up, then let it sag. Slow and smooth." },
+      { name: "Bodyweight squats", secs: 30, cue: "Easy squats to wake up the legs. Breathe." }
+    ],
+    cues: ["Two easy minutes so your wrists and shoulders are ready for push-ups and handstands."],
+    mistakes: [], videos: []
+  },
+
+  tyson: {
+    name: "Mike Tyson Push-Up", icon: "🥊", type: "reps", muscles: "Chest · shoulders · triceps · core · lats",
+    rest: 75,
+    levels: [
+      { v: "Knee push-up into a short pike", sets: 3, lo: 6, hi: 8 },
+      { v: "Floor version, feet on the floor", sets: 3, lo: 8, hi: 10 },
+      { v: "Feet against a wall, deeper pike", sets: 3, lo: 8, hi: 12 },
+      { v: "Wall version, 3-second lowering", sets: 3, lo: 8, hi: 10 }
+    ],
+    cues: [
+      "Start in a push-up with your hands under your shoulders (feet against a wall for the harder versions).",
+      "Do one push-up with your body in a straight line.",
+      "At the top, push your hips back toward your heels into a pike, like yoga's downward dog.",
+      "Drive forward out of the pike straight into the next push-up. Hips back, then drive.",
+      "Breathe in as you lower, breathe out hard as you press and drive."
+    ],
+    mistakes: ["Letting your hips sag in the push-up.", "Hands too far forward. Keep them under your shoulders.", "Shrugging toward your ears. Push the floor away."],
+    videos: [["j-oSVFU2eMc", "Explained (1 min)"], ["1JL33sz2z-U", "How-to (Buff Dudes)"], ["e8RJSXyN9MM", "Fix common mistakes"], ["t1bkjCbqlEs", "Beginner vs advanced"]]
+  },
+
+  pushHold: {
+    name: "Push-Up Hold", icon: "💪", type: "hold", muscles: "Chest · shoulders · triceps · core",
+    rest: 60,
+    levels: [
+      { v: "On your knees, chest a fist off the floor", secs: 20 },
+      { v: "Full push-up, chest a fist off the floor", secs: 25 },
+      { v: "Full push-up + backpack (or feet on a step)", secs: 30 },
+      { v: "Feet up on a chair + backpack", secs: 35 }
+    ],
+    cues: [
+      "Lower until your chest is about a fist above the floor.",
+      "Elbows tucked in at your sides, body in one straight line.",
+      "Don't just hang there: push the floor away as hard as you can the whole time.",
+      "Shaking around 10 seconds is normal. Your brain is recruiting more muscle.",
+      "Squeeze your glutes so your hips don't sag."
+    ],
+    mistakes: ["Hips sagging (dumps the load on your lower back).", "Holding your breath.", "Drifting up out of the bottom."],
+    videos: [["liMTDAfz3FI", "Push-up hold explained"], ["bJU2YQm7zMM", "Isometric push-up guide"]]
+  },
+
+  split: {
+    name: "Split Squat Hold", icon: "🦵", type: "hold2", muscles: "Quads · glutes · hips",
+    rest: 60, switchSecs: 10,
+    levels: [
+      { v: "Hold a wall or chair for balance", secs: 20 },
+      { v: "No support, back knee just above the floor", secs: 25 },
+      { v: "Holding a loaded backpack", secs: 30 },
+      { v: "Heavy backpack, deepest position", secs: 35 }
+    ],
+    cues: [
+      "One foot forward, one foot back. Sink until your back knee is just above the floor.",
+      "Chest up. It's okay to hold a wall or chair if you wobble.",
+      "Stay LOW. The stretched bottom position carries over to the whole movement.",
+      "As you tire, don't let your legs drift back up."
+    ],
+    mistakes: ["Only holding the easy top half.", "Front knee caving inward.", "Leaning way forward."],
+    videos: [["9-E7YW2WAlM", "Split squat hold (PT)"], ["WPSXSBFsLIo", "Isometric split squat"]]
+  },
+
+  lsit: {
+    name: "L-Sit (chairs)", icon: "🪑", type: "hold", muscles: "Abs · shoulders · triceps · hip flexors",
+    rest: 60,
+    levels: [
+      { v: "Feet on floor, push until weight comes off them", secs: 10 },
+      { v: "Tuck L-sit (knees to chest)", secs: 12 },
+      { v: "One leg straight, one tucked", secs: 15 },
+      { v: "Full L-sit, both legs straight", secs: 20 }
+    ],
+    cues: [
+      "Two sturdy chairs side by side, a little wider than your hips. Make sure they can't slide.",
+      "Hands on the seats, lock your arms, push down until your body lifts.",
+      "Push the chairs away so your shoulders drop away from your ears.",
+      "If your hips won't lift yet, pushing until your feet go light still counts."
+    ],
+    mistakes: ["Shrugging (loads your joints instead of muscles).", "Chairs that can slide or tip.", "Bent elbows."],
+    videos: [["Ye15hKzVxFE", "L-sit using chairs"], ["K-c1xXiUWJE", "Tuck L-sit"], ["HxDP7SqggpI", "Zero to L-sit in 8 steps"]]
+  },
+
+  burst: {
+    name: "All-Out Bursts", icon: "⚡", type: "burst", muscles: "Whole body: max strength",
+    reps: 5, goSecs: 5, restSecs: 20, getReady: 4,
+    levels: [
+      { v: "Doorway press or towel pull, 5 × 5 sec" },
+      { v: "Doorway press or towel pull, 5 × 5 sec" },
+      { v: "Alternate: doorway press / towel pull, 5 × 5 sec" },
+      { v: "Alternate: doorway press / towel pull, 5 × 5 sec" }
+    ],
+    cues: [
+      "Towel pull: stand on the middle of a towel, grab both ends, elbows at 90°, and pull up like you're ripping it in half.",
+      "Doorway press: stand in a doorway and push the frame like you're trying to move the wall.",
+      "DON'T ease in. Go from nothing to everything as fast as you can.",
+      "Push for 3–5 seconds while you breathe OUT, then relax. Every burst is a 10/10."
+    ],
+    mistakes: ["Easing into it slowly.", "Holding your breath.", "Bursts longer than 5 seconds."],
+    videos: [["he9bM1z4B4o", "Towel overcoming isometrics"], ["ttHcFEaFmUM", "Doorway hold"], ["P2q7R69nMIY", "Door-frame presses"]]
+  },
+
+  hollow: {
+    name: "Hollow Body Hold", icon: "🍌", type: "hold", muscles: "Abs · core",
+    rest: 45,
+    levels: [
+      { v: "Tucked: knees bent, arms by your chest", secs: 20 },
+      { v: "Legs straight, arms by your sides", secs: 25 },
+      { v: "Full hollow: arms straight past your head", secs: 30 },
+      { v: "Full hollow, longer hold", secs: 40 }
+    ],
+    cues: [
+      "On your back, arms past your head, legs together.",
+      "Press your LOWER BACK flat into the floor. That's the whole exercise.",
+      "Lift shoulders and feet just off the floor into a shallow banana shape.",
+      "If your back lifts, bend your knees and bring your arms in.",
+      "Breathe through your nose."
+    ],
+    mistakes: ["Lower back peeling off the floor.", "Lifting legs too high (too easy).", "Holding your breath."],
+    videos: [["Xk-JcNj6lfY", "How to: hollow hold"], ["uZqTUwq96iU", "Progressions (FitnessFAQs)"]]
+  },
+
+  handstand: {
+    name: "Wall Handstand", icon: "🤸", type: "hold", muscles: "Shoulders · triceps · core",
+    rest: 60,
+    levels: [
+      { v: "Feet on a chair, hips over hands (pike)", secs: 15 },
+      { v: "Wall walk: feet partway up the wall", secs: 15 },
+      { v: "Wall handstand, chest toward wall", secs: 20 },
+      { v: "Wall handstand, longer hold", secs: 30 }
+    ],
+    cues: [
+      "Back to the wall, hands on the floor, walk your feet up only as far as you can CONTROL.",
+      "Arms straight. Push the floor away like you're trying to get taller.",
+      "Squeeze your glutes so your back doesn't arch.",
+      "Clear space around you. Walk down slowly.",
+      "Wrist or shoulder pain? Skip this one today."
+    ],
+    mistakes: ["Banana back (arching).", "Bent arms.", "Going higher than you can control."],
+    videos: [["ojAabVC9an8", "Start here"], ["Q9GEO05nDds", "Pike hold on chair"], ["lGIFTWsBXdw", "Handstand hold tutorial"]]
+  },
+
+  row: {
+    name: "DB Bent-Over Row", icon: "🏋️", type: "weights", muscles: "Lats · mid back",
+    rest: 75, sets: 3, lo: 8, hi: 12, step: 5, startWeight: 20,
+    cues: [
+      "Hinge at the hips, flat back, chest over the dumbbells.",
+      "Pull the dumbbells to your hips, elbows close to your body.",
+      "Squeeze your shoulder blades at the top, lower with control.",
+      "This is where V-taper width and back thickness come from."
+    ],
+    mistakes: ["Rounding your back.", "Jerking the weight with your legs.", "Shrugging instead of rowing."],
+    videos: [["6gvmcqr226U", "Quick form (PureGym)"], ["fFmwY2dA2ds", "Full tutorial"]]
+  },
+
+  fly: {
+    name: "DB Reverse Fly", icon: "🦅", type: "weights", muscles: "Upper back · rear delts",
+    rest: 60, sets: 3, lo: 10, hi: 15, step: 2.5, startWeight: 10,
+    cues: [
+      "Hinge forward, soft bend in the elbows, palms facing each other.",
+      "Lift the dumbbells out to the sides, leading with your elbows.",
+      "Squeeze between your shoulder blades. Light weight, strict form.",
+      "Builds the rear delts and upper-back detail."
+    ],
+    mistakes: ["Going too heavy and swinging.", "Shrugging up toward your ears.", "Standing up out of the hinge."],
+    videos: [["evXOlgLTPCw", "Bent-over reverse fly"], ["ttvfGg9d76c", "Bent-over raise (Scott Herman)"]]
+  },
+
+  shrug: {
+    name: "DB Shrug", icon: "🏔️", type: "weights", muscles: "Traps · neck",
+    rest: 60, sets: 3, lo: 10, hi: 15, step: 5, startWeight: 30,
+    cues: [
+      "Stand tall, dumbbells at your sides.",
+      "Lift your shoulders straight UP toward your ears. Don't roll them.",
+      "Pause 1 second at the top, lower slowly.",
+      "Thick traps make the whole upper body look finished."
+    ],
+    mistakes: ["Rolling the shoulders.", "Bending the elbows.", "Bouncing the weight."],
+    videos: [["cJRVVxmytaM", "How to (Scott Herman)"], ["g6qbq4Lf1FI", "Dumbbell shrugs"]]
+  },
+
+  /* ---------- resistance bands ---------- */
+  facePull: {
+    name: "Band Face Pull", icon: "🎯", type: "reps", muscles: "Rear delts · upper back · rotator cuff",
+    rest: 45,
+    levels: [
+      { v: "Light band", sets: 3, lo: 12, hi: 15 },
+      { v: "Medium band", sets: 3, lo: 12, hi: 15 },
+      { v: "Medium band, 2-second squeeze", sets: 3, lo: 12, hi: 15 },
+      { v: "Heavy band, 2-second squeeze", sets: 3, lo: 12, hi: 15 }
+    ],
+    cues: [
+      "Anchor the band at face height (door anchor or around a post).",
+      "Pull the band toward your forehead, hands splitting apart past your ears.",
+      "Finish like a double-biceps pose: elbows high, thumbs pointing back.",
+      "Great for posture and healthy shoulders with all the pushing you do."
+    ],
+    mistakes: ["Leaning back to cheat the rep.", "Elbows dropping below your shoulders.", "Going too heavy."],
+    videos: [["CSP7YpPv3ds", "Band face pull (Men's Health)"], ["hbo-nSIEmXo", "Quick demo"]]
+  },
+
+  pullApart: {
+    name: "Band Pull-Apart", icon: "↔️", type: "reps", muscles: "Upper back · rear delts",
+    rest: 30,
+    levels: [
+      { v: "Light band", sets: 2, lo: 15, hi: 20 },
+      { v: "Light band, 3 sets", sets: 3, lo: 15, hi: 20 },
+      { v: "Medium band", sets: 3, lo: 15, hi: 20 },
+      { v: "Medium band, 2-second pause", sets: 3, lo: 15, hi: 20 }
+    ],
+    cues: [
+      "Hold the band at shoulder height, arms straight, hands shoulder-width apart.",
+      "Pull it apart until it touches your chest, squeezing your shoulder blades together.",
+      "Return slowly. Don't let your ribs flare or your shoulders shrug."
+    ],
+    mistakes: ["Bending the elbows.", "Shrugging toward your ears.", "Snapping back fast."],
+    videos: [["bYsgk9SrJ48", "From physical therapists"], ["stwYTTPXubo", "How to"]]
+  },
+
+  pallof: {
+    name: "Pallof Press", icon: "🧱", type: "reps", muscles: "Core (anti-rotation) · obliques",
+    rest: 30, per: "per side",
+    levels: [
+      { v: "Light band, 2-second hold", sets: 2, lo: 8, hi: 10 },
+      { v: "Medium band, 2-second hold", sets: 2, lo: 8, hi: 10 },
+      { v: "Medium band, 3 sets", sets: 3, lo: 8, hi: 10 },
+      { v: "Heavy band, 3-second hold", sets: 3, lo: 8, hi: 10 }
+    ],
+    cues: [
+      "Anchor the band at chest height and stand side-on to it.",
+      "Hold the band at your chest with both hands, step out until there's tension.",
+      "Press straight out and hold. Don't let the band twist you.",
+      "Do all your reps facing one way, then turn around for the other side."
+    ],
+    mistakes: ["Letting your hips rotate.", "Holding your breath.", "Standing too close (no tension)."],
+    videos: [["y1fOBVtANdM", "Standing banded Pallof press"], ["HXrLaqNIkTs", "Quick demo"]]
+  },
+
+  /* ---------- Army PRT moves (used in circuits) ---------- */
+  bentLeg: { name: "Bent-Leg Raise", icon: "🦿", type: "move", muscles: "Lower abs · hip flexors",
+    cues: ["On your back, hands under your hips, knees bent 90°.", "Lift and lower your legs slowly. Keep your lower back pressed down."],
+    mistakes: ["Lower back arching off the floor."], videos: [["AlLxeah6aeE", "Army: bent-leg raise"], ["-Td3JecGhIg", "Army: 4 for the Core"]] },
+  sideL: { name: "Side Bridge (left)", icon: "📐", type: "move", muscles: "Obliques · hips",
+    cues: ["On your left forearm, elbow under your shoulder, knees bent or legs straight.", "Lift your hips into a straight line and hold. Raise the top leg to make it harder."],
+    mistakes: ["Hips sagging."], videos: [["-Td3JecGhIg", "Army: 4 for the Core"]] },
+  sideR: { name: "Side Bridge (right)", icon: "📐", type: "move", muscles: "Obliques · hips",
+    cues: ["Switch to your right forearm.", "Hips up, straight line from shoulders to knees or feet."],
+    mistakes: ["Hips sagging."], videos: [["-Td3JecGhIg", "Army: 4 for the Core"]] },
+  backBridge: { name: "Back Bridge", icon: "🌉", type: "move", muscles: "Glutes · lower back",
+    cues: ["On your back, knees bent, feet flat.", "Drive your hips up into a straight line and squeeze your glutes. Lift one foot to make it harder."],
+    mistakes: ["Arching your lower back instead of using glutes."], videos: [["-Td3JecGhIg", "Army: 4 for the Core"]] },
+  quadraplex: { name: "Quadraplex", icon: "🐕", type: "move", muscles: "Back · glutes · shoulders",
+    cues: ["On hands and knees.", "Reach one arm forward and the opposite leg back, hold, switch sides. Keep your back flat."],
+    mistakes: ["Twisting your hips.", "Rushing."], videos: [["-Td3JecGhIg", "Army: 4 for the Core"]] },
+  hrpu: { name: "Hand-Release Push-Up", icon: "🎖️", type: "move", muscles: "Chest · triceps · shoulders",
+    cues: ["Lower all the way to the floor, lift your hands off for a moment, then press back up.", "Body stays straight. Drop to your knees to keep good form."],
+    mistakes: ["Worming up hips first."], videos: [["9mO6ygDS7y4", "Army: hand-release push-up"], ["_FduDctRGlM", "National Guard demo"]] },
+  airSquat: { name: "Air Squat", icon: "🪑", type: "move", muscles: "Quads · glutes",
+    cues: ["Feet shoulder-width, sit back and down, chest up.", "Tap a chair behind you if you need a depth target."],
+    mistakes: ["Knees caving in.", "Heels lifting."], videos: [["P-yaD24bUE8", "Bodyweight squat form"], ["8uoaYwS6iFM", "Squat (IU Health)"]] },
+  squatThrust: { name: "Step-Back Squat Thrust", icon: "⬇️", type: "move", muscles: "Full body · conditioning",
+    cues: ["Squat, hands to the floor, STEP back one foot at a time to a plank.", "Step forward and stand up. No jumping. Easy on the knees."],
+    mistakes: ["Hips sagging in the plank.", "Rushing and losing form."], videos: [["I4dqZX8gJ6M", "No-jump beginner burpee"], ["4bkOIruGAho", "Step-back burpee"]] },
+  climber: { name: "Slow Mountain Climber", icon: "⛰️", type: "move", muscles: "Core · shoulders · conditioning",
+    cues: ["Plank on your hands, shoulders over wrists.", "Drive one knee toward your chest, then the other. Steady, controlled rhythm."],
+    mistakes: ["Hips piking up high.", "Bouncing."], videos: [["7LmA4zSitc4", "Slow mountain climbers"], ["ruQ4ZwncXBg", "Marines demo"]] },
+  plank: { name: "Plank", icon: "🪵", type: "move", muscles: "Core · shoulders",
+    cues: ["Forearms under shoulders, body in one straight line.", "Squeeze glutes and brace like someone's about to poke your stomach. Knees down if needed."],
+    mistakes: ["Hips sagging or piking.", "Holding your breath."], videos: [["6LqqeBtFn9M", "Perfect plank"], ["u6ZelKyUM6g", "Plank the right way"]] },
+
+  armyCore: {
+    name: "Army 4 for the Core", icon: "🎖️", type: "circuit", muscles: "Core endurance (US Army PRT)",
+    moves: ["bentLeg", "sideL", "sideR", "backBridge", "quadraplex"],
+    levels: [
+      { v: "30 seconds each move", work: 30, rest: 15, rounds: 1 },
+      { v: "40 seconds each move", work: 40, rest: 15, rounds: 1 },
+      { v: "50 seconds each move", work: 50, rest: 10, rounds: 1 },
+      { v: "60 seconds each move (Army standard)", work: 60, rest: 10, rounds: 1 }
+    ],
+    cues: ["The Army's daily core routine: bent-leg raise, side bridges, back bridge and quadraplex.", "Slow and controlled. Breathe the whole time."],
+    mistakes: ["Rushing.", "Lower back arching."],
+    videos: [["-Td3JecGhIg", "US Army: 4 for the Core"], ["AlLxeah6aeE", "Bent-leg raise detail"]]
+  },
+
+  milCircuit: {
+    name: "Military Circuit", icon: "🪖", type: "circuit", muscles: "Full body · conditioning",
+    moves: ["hrpu", "airSquat", "squatThrust", "climber", "plank"],
+    roundRest: 60,
+    levels: [
+      { v: "2 rounds · 20 s on / 40 s off", work: 20, rest: 40, rounds: 2 },
+      { v: "3 rounds · 30 s on / 30 s off", work: 30, rest: 30, rounds: 3 },
+      { v: "3 rounds · 40 s on / 20 s off", work: 40, rest: 20, rounds: 3 },
+      { v: "4 rounds · 45 s on / 15 s off", work: 45, rest: 15, rounds: 4 }
+    ],
+    cues: ["Hand-release push-ups, air squats, step-back squat thrusts, mountain climbers, plank.", "Steady pace. Count your reps each round and try to match them.", "Low impact: step, don't jump."],
+    mistakes: ["Sprinting the first round and dying after.", "Sloppy form when tired."],
+    videos: [["9mO6ygDS7y4", "Hand-release push-up"], ["I4dqZX8gJ6M", "Step-back squat thrust"], ["7LmA4zSitc4", "Slow mountain climbers"]]
+  },
+
+  /* ---------- treadmill ---------- */
+  inclineWalk: {
+    name: "Incline Walk", icon: "🚶", type: "cardio", muscles: "Fat burning · legs · heart",
+    levels: [
+      { v: "20 min · 5% incline", seg: [["Warm up", 3, "2.8", 1], ["Steady", 15, "3.0", 5], ["Cool down", 2, "2.5", 0]] },
+      { v: "25 min · 7% incline", seg: [["Warm up", 3, "2.8", 2], ["Steady", 20, "3.0", 7], ["Cool down", 2, "2.5", 0]] },
+      { v: "30 min · 9% incline", seg: [["Warm up", 3, "2.8", 2], ["Steady", 25, "3.0", 9], ["Cool down", 2, "2.5", 0]] },
+      { v: "35 min · 12% incline", seg: [["Warm up", 3, "2.8", 3], ["Steady", 30, "3.1", 12], ["Cool down", 2, "2.5", 0]] }
+    ],
+    cues: ["Hands OFF the rails. Stand tall, normal stride.", "You should be able to talk in short sentences.", "Too hard? Drop the incline before the speed.", "Shins or calves complaining? Back off a level for a week."],
+    mistakes: ["Hanging on the handrails.", "Leaning forward.", "Jumping levels too fast."],
+    videos: [["9ccVxEvWtpA", "How to walk on an incline"], ["NAsObfFJXvE", "Incline walk (12-3-30)"]]
+  },
+
+  walkIntervals: {
+    name: "Treadmill Intervals", icon: "🏃", type: "cardio", muscles: "Conditioning · fat loss",
+    levels: [
+      { v: "5 rounds: 1 min brisk / 2 min easy", seg: intervals(5, "3.4", 4) },
+      { v: "6 rounds: brisk uphill", seg: intervals(6, "3.5", 6) },
+      { v: "7 rounds: power walk uphill", seg: intervals(7, "3.6", 8) },
+      { v: "8 rounds: easy jog / walk", seg: intervals(8, "4.8", 1, "Easy jog") }
+    ],
+    cues: ["The brisk minute should feel like a 7 out of 10: breathing hard, still in control.", "Easy minutes are real recovery. Slow down.", "Only move to jogging when walking intervals feel easy and your knees are happy."],
+    mistakes: ["Starting the brisk minute too fast.", "Skipping the warm-up."],
+    videos: [["9ccVxEvWtpA", "Incline walking form"]]
+  },
+
+  longWalk: {
+    name: "Long Zone-2 Walk", icon: "🌄", type: "cardio", muscles: "Fat burning · recovery",
+    levels: [
+      { v: "30 min · 3% incline", seg: [["Steady", 30, "3.0", 3]] },
+      { v: "35 min · 4% incline", seg: [["Steady", 35, "3.1", 4]] },
+      { v: "40 min · 5% incline", seg: [["Steady", 40, "3.2", 5]] },
+      { v: "45 min · 6% incline", seg: [["Steady", 45, "3.3", 6]] }
+    ],
+    cues: ["Zone 2: you can hold a conversation but you're working.", "Put on a podcast. This is your easy fat-burning day.", "Outside walk counts too."],
+    mistakes: ["Turning it into a race."],
+    videos: [["9ccVxEvWtpA", "Treadmill walking form"]]
+  }
+};
+
+function intervals(n, mph, inc, label = "Brisk") {
+  const s = [["Warm up", 4, "2.8", 2]];
+  for (let i = 0; i < n; i++) { s.push([label, 1, mph, inc]); s.push(["Easy", 2, "2.8", 2]); }
+  s.push(["Cool down", 3, "2.5", 0]);
+  return s;
+}
+
+/* Day plans. item: [exerciseId, rounds override?] */
+const PLANS = {
+  A: { name: "Push & Legs", icon: "🥊", blurb: "Tyson push-ups, the big holds, then an incline walk.", items: [["warmup"], ["tyson"], ["pushHold", 4], ["split", 4], ["lsit", 4], ["inclineWalk"]] },
+  B: { name: "Back & Bands", icon: "🏋️", blurb: "Two-dumbbell V-taper back + band shoulder & core work.", items: [["warmup"], ["row"], ["fly"], ["shrug"], ["facePull"], ["pullApart"], ["pallof"]] },
+  C: { name: "Power & Core", icon: "⚡", blurb: "All-out bursts, hollow body, handstand, treadmill intervals.", items: [["warmup"], ["burst"], ["hollow", 4], ["handstand", 4], ["walkIntervals"]] },
+  M: { name: "Military Day", icon: "🪖", blurb: "Army-style circuit, 4 for the Core, incline walk.", items: [["warmup"], ["milCircuit"], ["armyCore"], ["inclineWalk"]] },
+  L: { name: "Long Walk & Core", icon: "🌄", blurb: "Easy zone-2 walk and the Army core routine.", items: [["longWalk"], ["armyCore"]] },
+  X: { name: "Express", icon: "⏱️", blurb: "Five-minute busy-day version. Medium effort.", items: [["pushHold", 1], ["split", 1], ["burst"]], easy: true }
+};
+/* Sunday..Saturday */
+const WEEK = ["L", "A", "B", "C", "A", "B", "M"];
+const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+const RANKS = ["Deckhand", "Able Seaman", "Bosun's Mate", "Bosun", "Quartermaster", "First Mate", "Captain", "Commodore", "Admiral", "Legend of the Seven Seas"];
