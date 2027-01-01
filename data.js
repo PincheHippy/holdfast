@@ -247,6 +247,45 @@ const EX = {
     videos: [["y1fOBVtANdM", "Standing banded Pallof press"], ["HXrLaqNIkTs", "Quick demo"]]
   },
 
+  /* ---------- calisthenics from zero ---------- */
+  auRow: {
+    name: "Australian Row", icon: "🚣", type: "reps", muscles: "Back · biceps (pull-up builder)",
+    rest: 60,
+    levels: [
+      { v: "Body upright: high bar or table edge, feet close", sets: 2, lo: 5, hi: 10 },
+      { v: "Walk feet forward: body at about 45°", sets: 2, lo: 8, hi: 10 },
+      { v: "Body nearly horizontal under a low bar or table", sets: 3, lo: 8, hi: 12 },
+      { v: "Feet up on a chair, body level", sets: 3, lo: 8, hi: 12 }
+    ],
+    cues: [
+      "Grab a low bar, rings or the edge of a very sturdy table, arms straight, and lean back.",
+      "Body in one straight line, heels on the floor. Pull your chest to the bar.",
+      "Your feet are the weight selector: walk them forward to make it harder, back to make it easier.",
+      "Pick an angle where you get 5–10 clean reps with a couple left in the tank."
+    ],
+    mistakes: ["Hips sagging.", "Shrugging up instead of pulling back.", "A table or bar that can tip. Test it first."],
+    videos: [["FKKZRwBJDxE", "Table rows at home"], ["9fItzuh9Iok", "Inverted rows"], ["5W8F6MzZ8Rk", "Row progressions"]]
+  },
+
+  benchSquat: {
+    name: "Bench Squat → Pistol", icon: "🪜", type: "reps", muscles: "Quads · glutes · balance",
+    rest: 60,
+    levels: [
+      { v: "Stand up from a bench or chair, no hands", sets: 2, lo: 8, hi: 10 },
+      { v: "Barely touch the seat, stand right back up", sets: 2, lo: 10, hi: 12 },
+      { v: "Lower, slower: 3 seconds down, tap, stand", sets: 3, lo: 8, hi: 12 },
+      { v: "One leg: stand from the bench with light hand help (per leg)", sets: 2, lo: 5, hi: 8 }
+    ],
+    cues: [
+      "Sit back to a sturdy bench or chair, arms forward for balance.",
+      "Stand up without using your hands. Drive through your whole foot.",
+      "Progress by touching the seat lighter and lowering slower, then by going one leg at a time.",
+      "That last level is your first step toward a pistol squat."
+    ],
+    mistakes: ["Plopping down onto the seat.", "Knees caving in.", "Using momentum to rock up."],
+    videos: [["9FwV5CKn9-Y", "Chair sit to stand"], ["vq5-vdgJc0I", "First pistol squat progression"], ["PZlLHZ4Venw", "Pistol squat: 4 steps"]]
+  },
+
   /* ---------- Army PRT moves (used in circuits) ---------- */
   bentLeg: { name: "Bent-Leg Raise", icon: "🦿", type: "move", muscles: "Lower abs · hip flexors",
     cues: ["On your back, hands under your hips, knees bent 90°.", "Lift and lower your legs slowly. Keep your lower back pressed down."],
@@ -358,8 +397,8 @@ function intervals(n, mph, inc, label = "Brisk") {
 
 /* Day plans. item: [exerciseId, rounds override?] */
 const PLANS = {
-  A: { name: "Push & Legs", icon: "🥊", blurb: "Tyson push-ups, the big holds, then an incline walk.", items: [["warmup"], ["tyson"], ["pushHold", 4], ["split", 4], ["lsit", 4], ["inclineWalk"]] },
-  B: { name: "Back & Bands", icon: "🏋️", blurb: "Two-dumbbell V-taper back + band shoulder & core work.", items: [["warmup"], ["row"], ["fly"], ["shrug"], ["facePull"], ["pullApart"], ["pallof"]] },
+  A: { name: "Push & Legs", icon: "🥊", blurb: "Tyson push-ups, the big holds, then an incline walk.", items: [["warmup"], ["tyson"], ["pushHold", 4], ["split", 4], ["benchSquat"], ["lsit", 4], ["inclineWalk"]] },
+  B: { name: "Back & Bands", icon: "🏋️", blurb: "Two-dumbbell V-taper back + band shoulder & core work.", items: [["warmup"], ["row"], ["auRow"], ["fly"], ["shrug"], ["facePull"], ["pullApart"], ["pallof"]] },
   C: { name: "Power & Core", icon: "⚡", blurb: "All-out bursts, hollow body, handstand, treadmill intervals.", items: [["warmup"], ["burst"], ["hollow", 4], ["handstand", 4], ["walkIntervals"]] },
   M: { name: "Military Day", icon: "🪖", blurb: "Army-style circuit, 4 for the Core, incline walk.", items: [["warmup"], ["milCircuit"], ["armyCore"], ["inclineWalk"]] },
   L: { name: "Long Walk & Core", icon: "🌄", blurb: "Easy zone-2 walk and the Army core routine.", items: [["longWalk"], ["armyCore"]] },

@@ -1,5 +1,5 @@
-/* Hold Fast offline cache (f4ff604b18) */
-const CACHE = 'holdfast-f4ff604b18';
+/* Hold Fast offline cache (084f67da7c) */
+const CACHE = 'holdfast-084f67da7c';
 const FILES = ["./", "anchor.png", "app.js", "data.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest", "phrases.js", "portal.png", "style.css", "voice.bin", "voice/index.js"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

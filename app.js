@@ -443,7 +443,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------------- library ---------------- */
-const LIB_ORDER = ['tyson', 'pushHold', 'split', 'lsit', 'burst', 'hollow', 'handstand', 'row', 'fly', 'shrug', 'facePull', 'pullApart', 'pallof',
+const LIB_ORDER = ['tyson', 'pushHold', 'split', 'benchSquat', 'lsit', 'burst', 'hollow', 'handstand', 'row', 'auRow', 'fly', 'shrug', 'facePull', 'pullApart', 'pallof',
   'milCircuit', 'hrpu', 'airSquat', 'squatThrust', 'climber', 'plank', 'armyCore', 'bentLeg', 'sideL', 'backBridge', 'quadraplex',
   'inclineWalk', 'walkIntervals', 'longWalk', 'warmup'];
 function renderLibrary() {
@@ -515,7 +515,7 @@ function renderProgress() {
   <div class="card"><b>Last 10 weeks</b><div class="small muted" style="margin:2px 0 8px">Sun → Sat</div><div class="heat">${heat}</div></div>
   <div class="card chart"><div class="row between"><b>Push-up test</b><button class="btn small" id="test">Retest</button></div>${testChart()}</div>
   <div class="card"><b>Levels & bests</b><table class="t">
-    ${['tyson', 'pushHold', 'split', 'lsit', 'hollow', 'handstand', 'facePull', 'pallof', 'milCircuit', 'armyCore', 'inclineWalk', 'walkIntervals', 'longWalk'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}<div class="small muted">${LEVEL_NAMES[level(id)]}${S.best[id] ? ` · best ${S.best[id]}${EX[id].type === 'reps' ? ' reps' : 's'}` : ''}</div></td><td>${['🌱', '🌿', '🌳', '🐉'][level(id)]}</td></tr>`).join('')}
+    ${['tyson', 'pushHold', 'split', 'benchSquat', 'lsit', 'hollow', 'handstand', 'auRow', 'facePull', 'pallof', 'milCircuit', 'armyCore', 'inclineWalk', 'walkIntervals', 'longWalk'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}<div class="small muted">${LEVEL_NAMES[level(id)]}${S.best[id] ? ` · best ${S.best[id]}${EX[id].type === 'reps' ? ' reps' : 's'}` : ''}</div></td><td>${['🌱', '🌿', '🌳', '🐉'][level(id)]}</td></tr>`).join('')}
     ${['row', 'fly', 'shrug'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}</td><td>${weightOf(id)} lb</td></tr>`).join('')}
   </table></div>
   <div class="card"><b>Recent workouts</b>${S.sessions.slice(-8).reverse().map(s => `<div class="summary-line"><span>${fmtDate(s.date)} · ${s.single ? EX[s.single].name : PLANS[s.plan] ? PLANS[s.plan].name : s.plan}${s.completed ? '' : ' <span class="muted">(partial)</span>'}</span><b>+${s.xp} XP</b></div>`).join('') || '<p class="small muted">No workouts yet. Today is a great day to start.</p>'}</div>`;
@@ -576,7 +576,8 @@ function renderSettings() {
   <div class="card">
     <button class="btn block danger" id="reset">Reset everything</button>
   </div>
-  <p class="small muted" style="text-align:center">Hold Fast v1.0 · Built by Bosun Watts ⚡<br>Daily plan: holds, Tyson push-ups, dumbbells, bands, Army PRT and treadmill. Give it 12 weeks, then keep going.</p>`;
+  <p class="small muted" style="text-align:center">Hold Fast v1.0 <span id="appVer"></span> · Built by Bosun Watts ⚡<br>Daily plan: holds, Tyson push-ups, dumbbells, bands, Army PRT and treadmill. Give it 12 weeks, then keep going.</p>`;
+  if (window.caches) caches.keys().then(ks => { const v = ks.find(x => x.startsWith('holdfast-')); const el = $('#appVer'); if (v && el) el.textContent = `· build ${v.slice(9, 16)}`; }).catch(() => {});
   const num = (sel, k, min, max) => $(sel).onchange = e => { const v = parseFloat(e.target.value); if (v >= min && v <= max) { S.body[k] = v; save(); toast('Saved'); } };
   num('#bStart', 'start', 80, 700); num('#bGoal', 'goal', 80, 700); num('#bProt', 'protein', 20, 400); num('#bSteps', 'steps', 1000, 40000);
   if (N) $('#hcBtn').onclick = () => {
@@ -754,7 +755,7 @@ function exitPrompt() {
     [{ label: 'Keep going', cls: 'primary', fn: () => { if (TM && TM.paused && !wasPaused) togglePause(); } },
      { label: 'End', fn: () => P.test ? closePlayer() : finishWorkout(false) }]);
 }
-function closePlayer() { stopTimer(); native.awake(false); player.classList.add('hidden'); player.innerHTML = ''; P = null; render(); }
+function closePlayer() { stopTimer(); native.awake(false); player.classList.add('hidden'); player.innerHTML = ''; P = null; if (window.pendingReload) { location.reload(); return; } render(); }
 
 function renderStep() {
   const st = P.steps[P.i]; if (!st) return closePlayer();
@@ -1047,5 +1048,13 @@ window.onAppResume = () => { if (player.classList.contains('hidden')) render(); 
 
 render();
 health.sync();
-if (!N && 'serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!N && 'serviceWorker' in navigator && location.protocol !== 'file:') {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  /* a new version took over: reload now, or right after the current workout */
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    if (P) window.pendingReload = true; else location.reload();
+  });
+}
 })();
