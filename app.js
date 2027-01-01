@@ -147,7 +147,7 @@ const phaseIdx = (k = dkey()) => Math.max(0, Math.min(3, Math.floor(daysBetween(
 function planFor(pk, k = dkey()) {
   if (pk === 'T') return treadPlan(k);
   const p = PLANS[pk], sw = PHASES[phaseIdx(k)].swaps;
-  return Object.assign({}, p, { items: p.items.map(([id, r]) => sw[id] ? [sw[id], 2] : [id, r]) });
+  return Object.assign({}, p, { items: p.items.map(([id, r]) => sw[id] ? [sw[id]] : [id, r]) });
 }
 function streak() {
   let k = dkey(); if (!doneOn(k)) k = addDays(k, -1);
@@ -549,7 +549,7 @@ document.addEventListener('click', e => {
 
 /* ---------------- library ---------------- */
 const LIB_ORDER = ['tyson', 'pushHold', 'declinePush', 'pikePush', 'benchDip', 'split', 'bulgarian', 'benchSquat', 'rdl', 'gluteBridge', 'calfRaise', 'lsit', 'burst', 'hollow', 'handstand',
-  'row', 'auRow', 'bandPulldown', 'curl', 'ohExt', 'lateralRaise', 'fly', 'shrug', 'facePull', 'pullApart', 'pallof',
+  'row', 'auRow', 'bandPulldown', 'curl', 'ohExt', 'diamondPush', 'sphinxPush', 'bandPushdown', 'lateralRaise', 'fly', 'shrug', 'facePull', 'pullApart', 'pallof',
   'crucifix', 'holdSeries', 'sideRaises',
   'milCircuit', 'hrpu', 'airSquat', 'squatThrust', 'climber', 'plank', 'armyCore', 'bentLeg', 'sideL', 'backBridge', 'quadraplex',
   'inclineWalk', 'walkIntervals', 'longWalk', 'warmup'];
