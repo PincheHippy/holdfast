@@ -624,7 +624,7 @@ function renderSettings() {
   <div class="card">
     <button class="btn block danger" id="reset">Reset everything</button>
   </div>
-  <p class="small muted" style="text-align:center">Hold Fast v1.0 <span id="appVer"></span> · Built by Bosun Watts ⚡<br>Daily plan: holds, Tyson push-ups, dumbbells, bands, Army PRT and treadmill. Give it 12 weeks, then keep going.</p>`;
+  <p class="small muted" style="text-align:center">Hold Fast v1.1 <span id="appVer"></span> · Built by Bosun Watts ⚡<br>Daily plan: holds, Tyson push-ups, dumbbells, bands, Army PRT and treadmill. Give it 12 weeks, then keep going.</p>`;
   if (window.caches) caches.keys().then(ks => { const v = ks.find(x => x.startsWith('holdfast-')); const el = $('#appVer'); if (v && el) el.textContent = `· build ${v.slice(9, 16)}`; }).catch(() => {});
   const num = (sel, k, min, max) => $(sel).onchange = e => { const v = parseFloat(e.target.value); if (v >= min && v <= max) { S.body[k] = v; save(); toast('Saved'); } };
   num('#bStart', 'start', 80, 700); num('#bGoal', 'goal', 80, 700); num('#bProt', 'protein', 20, 400); num('#bSteps', 'steps', 1000, 40000);
