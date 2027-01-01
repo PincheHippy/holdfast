@@ -407,6 +407,54 @@ const EX = {
     videos: [["5QFjmotLfW4", "Decline push-up form"], ["QBlYp-EwHlo", "Quick demo"]]
   },
 
+  /* ---------- Total Flex Compact (2 Power Pods, handles, ankle cuffs, foot plate; no Power Bar / Leg Extension) + no-equipment alternatives ---------- */
+  tfRow: { name: "Total Flex Seated Row", icon: "🚣", type: "reps", muscles: "Back · biceps", rest: 60, levels: tfLevels(10, 15),
+    cues: ["Sit facing the foot end, grab the cord handles, sit tall.", "Pull the handles to your lower ribs, elbows close to your body, squeeze your shoulder blades.", "Let the cords pull your arms forward slowly."],
+    mistakes: ["Leaning way back.", "Shrugging.", "Letting the cords snap back."], videos: [["ovn27-bSHj4", "Seated cord/band row"], ["zRXzr6iwtzw", "Total Flex full workout"]] },
+  tfLatPull: { name: "Total Flex Lat Pull", icon: "🪂", type: "reps", muscles: "Lats (back width) · biceps", rest: 60, levels: tfLevels(10, 15),
+    cues: ["Set the cords so you're pulling down from above (or reaching forward and up).", "Drive your elbows down toward your back pockets, chest up.", "This is your vertical pull for back width."],
+    mistakes: ["Pulling with your hands only.", "Shrugging.", "Rushing the return."], videos: [["94A3JVWqpdg", "Seated lat pull with a band"], ["zRXzr6iwtzw", "Total Flex full workout"]] },
+  tfCurl: { name: "Total Flex Curl + Hammer Curl", icon: "💪", type: "reps", muscles: "Biceps · forearms", rest: 60, levels: tfLevels(10, 15),
+    cues: ["Stand on the foot plate (or sit facing the Power Pods), handles in hand.", "Alternate sets: palms up, then palms facing each other (hammer).", "Elbows pinned, curl up, squeeze, lower slowly."],
+    mistakes: ["Swinging.", "Elbows drifting forward."], videos: [["pXS-fSPWpk8", "Band/cord biceps curls"]] },
+  tfTriExt: { name: "Total Flex Overhead Triceps Ext", icon: "🔱", type: "reps", muscles: "Triceps (long head)", rest: 60, levels: tfLevels(10, 15),
+    cues: ["Face away from the cord anchor, handles behind your head, elbows pointing up.", "Straighten your arms overhead, then let the cords bend your elbows back slowly.", "Overhead stretches the triceps' long head."],
+    mistakes: ["Elbows flaring wide.", "Arching your back."], videos: [["8-q04odgg4M", "Overhead triceps extension with cords"], ["QBqgNeHxQPE", "Total Flex triceps"]] },
+  tfKickback: { name: "Total Flex Triceps Kickback", icon: "⬇️", type: "reps", muscles: "Triceps", rest: 45, levels: tfLevels(12, 15),
+    cues: ["Lean forward slightly, elbows tucked at your sides.", "Straighten your arms back against the cords, squeeze the back of your arms.", "Only your forearms move."],
+    mistakes: ["Swinging the shoulder.", "Elbows dropping."], videos: [["YGkG8ApcqTE", "Cord/band triceps kickback"], ["QBqgNeHxQPE", "Total Flex triceps"]] },
+  tfLateral: { name: "Total Flex Lateral Raise", icon: "🪽", type: "reps", muscles: "Side delts", rest: 60, levels: tfLevels(12, 15),
+    cues: ["Handles at your sides, slight bend in the elbows.", "Raise out to the sides to shoulder height, leading with the elbows.", "Lower slowly."],
+    mistakes: ["Shrugging.", "Swinging."], videos: [["yfNg5sFndbw", "Band lateral raise"]] },
+  tfRearFly: { name: "Total Flex Low Reverse Fly", icon: "🦅", type: "reps", muscles: "Rear delts · upper back", rest: 60, levels: tfLevels(12, 15),
+    cues: ["Sit or lean forward, arms in front with a soft bend.", "Open your arms out wide against the cords, squeezing between your shoulder blades.", "Return slowly."],
+    mistakes: ["Shrugging.", "Bending the elbows into a row."], videos: [["cyihFNmsq-A", "Reverse fly with cords/bands"]] },
+  tfShrug: { name: "Total Flex Shrug", icon: "🏔️", type: "reps", muscles: "Traps", rest: 60, levels: tfLevels(12, 15),
+    cues: ["Stand on the foot plate holding the handles at your sides, arms straight.", "Lift your shoulders straight up to your ears, pause, lower slowly."],
+    mistakes: ["Rolling the shoulders.", "Bending the elbows."], videos: [["J1FN3qkIauE", "Shrugs with a band"]] },
+  tfHighRow: { name: "Total Flex High Row", icon: "🎯", type: "reps", muscles: "Rear delts · upper back", rest: 45, levels: tfLevels(12, 15),
+    cues: ["Pull the handles toward your face with elbows high and wide, like a face pull.", "Squeeze your shoulder blades, return slowly. Great for posture."],
+    mistakes: ["Elbows dropping low.", "Leaning back."], videos: [["cyihFNmsq-A", "Rear delts with cords/bands"]] },
+  tfShoulderPress: { name: "Total Flex Shoulder Press", icon: "⬆️", type: "reps", muscles: "Shoulders · triceps", rest: 60, levels: tfLevels(10, 12),
+    cues: ["Seated, handles at shoulder height, palms forward.", "Press straight up overhead, lower with control.", "Total Flex calls one version the Rear Shoulder Press."],
+    mistakes: ["Arching your lower back.", "Flaring elbows straight out."], videos: [["mpiduE3C-Hc", "Seated cord/band shoulder press"]] },
+  deadBug: { name: "Dead Bug", icon: "🐞", type: "reps", muscles: "Deep core", rest: 30, per: "per side",
+    levels: [{ v: "Arms only, feet on the floor", sets: 2, lo: 8, hi: 10 }, { v: "Opposite arm + leg", sets: 2, lo: 8, hi: 10 }, { v: "Opposite arm + leg, 3-second reach", sets: 3, lo: 8, hi: 10 }, { v: "Both legs out, hold 2 seconds", sets: 3, lo: 8, hi: 10 }],
+    cues: ["On your back, arms straight up, knees bent 90° over your hips.", "Lower the opposite arm and leg slowly while your lower back stays glued to the floor.", "Return and switch sides."],
+    mistakes: ["Lower back arching.", "Moving fast."], videos: [["GbSC02oU3To", "Dead bug (physical therapists)"], ["o4GKiEoYClI", "Quick demo"]] },
+  hingeRDL: { name: "Hip Hinge RDL (no dumbbells)", icon: "🦵", type: "reps", muscles: "Hamstrings · glutes · lower back", rest: 60,
+    levels: [{ v: "Bodyweight, hands on hips", sets: 3, lo: 12, hi: 15 }, { v: "Holding a loaded backpack", sets: 3, lo: 10, hi: 15 }, { v: "Heavy backpack, 3-second lowering", sets: 3, lo: 10, hi: 12 }, { v: "Single-leg, bodyweight (hold a wall)", sets: 3, lo: 8, hi: 12 }],
+    cues: ["Soft knees, push your hips BACK with a flat back until you feel a big hamstring stretch.", "Drive your hips forward to stand tall and squeeze your glutes.", "Hold a loaded backpack against your chest to make it harder."],
+    mistakes: ["Rounding your back.", "Squatting down instead of hinging."], videos: [["TYzHvpqEs6s", "RDL tutorial (no weight)"], ["b6KFRpuMpOs", "Bodyweight hip hinge"]] },
+  ytRaise: { name: "Prone Y-T Raise", icon: "✈️", type: "reps", muscles: "Rear + side delts · upper back", rest: 45,
+    levels: [{ v: "Y and T, thumbs up", sets: 2, lo: 8, hi: 10 }, { v: "Y and T, 2-second hold", sets: 2, lo: 10, hi: 12 }, { v: "Y, T and W", sets: 3, lo: 10, hi: 12 }, { v: "Y, T and W holding water bottles", sets: 3, lo: 10, hi: 12 }],
+    cues: ["Lie face down, forehead on a towel.", "Lift your arms into a Y, lower; then out to a T, lower. Thumbs up, squeeze your shoulder blades."],
+    mistakes: ["Lifting your head.", "Shrugging."], videos: [["QdGTI4Lshg4", "Prone Y-T-W"]] },
+  doorLatPull: { name: "Isometric Lat Pull", icon: "🚪", type: "hold", muscles: "Lats · biceps", rest: 30,
+    levels: [{ v: "Pull down on a doorframe or towel over a door, 7/10 effort", secs: 10 }, { v: "8/10 effort", secs: 12 }, { v: "Hard pull", secs: 15 }, { v: "All-out pull, breathe out", secs: 15 }],
+    cues: ["Reach up and grip the top of a doorframe (or a towel looped over a closed door).", "Pull your elbows down hard as if doing a pull-up, without moving. Breathe out."],
+    mistakes: ["Holding your breath.", "Shrugging."], videos: [["DdLIzg8MNKc", "Isometric lat pulldown"]] },
+
   /* ---------- arm builder (Sunday) ---------- */
   diamondPush: {
     name: "Diamond Push-Up", icon: "💎", type: "reps", muscles: "Triceps · inner chest",
@@ -601,6 +649,21 @@ const EX = {
   }
 };
 
+function tfLevels(lo, hi) {
+  return [{ v: "1 band per Power Pod (light)", sets: 2, lo, hi }, { v: "2 bands per Power Pod (medium)", sets: 3, lo, hi }, { v: "3 bands per Power Pod (heavy)", sets: 3, lo, hi }, { v: "3 bands, 2-second squeeze", sets: 3, lo, hi }];
+}
+
+/* Equipment swaps: if you don't have dumbbells (db) or loose bands (band), use the Total Flex version (tf) or a bodyweight one (none). */
+const EQUIP_ALTS = {
+  row: { need: "db", tf: "tfRow", none: "auRow" }, curl: { need: "db", tf: "tfCurl", none: "auRow" },
+  ohExt: { need: "db", tf: "tfTriExt", none: "benchDip" }, lateralRaise: { need: "db", tf: "tfLateral", none: "ytRaise" },
+  fly: { need: "db", tf: "tfRearFly", none: "ytRaise" }, shrug: { need: "db", tf: "tfShrug", none: "ytRaise" },
+  rdl: { need: "db", tf: "hingeRDL", none: "hingeRDL" },
+  bandPulldown: { need: "band", tf: "tfLatPull", none: "doorLatPull" }, facePull: { need: "band", tf: "tfHighRow", none: "ytRaise" },
+  pullApart: { need: "band", tf: "tfShoulderPress", none: "pikePush" }, pallof: { need: "band", tf: "deadBug", none: "deadBug" },
+  bandPushdown: { need: "band", tf: "tfKickback", none: "benchDip" }
+};
+
 function intervals(n, mph, inc, label = "Brisk") {
   const s = [["Warm up", 4, "2.8", 2]];
   for (let i = 0; i < n; i++) { s.push([label, 1, mph, inc]); s.push(["Easy", 2, "2.8", 2]); }
@@ -647,7 +710,10 @@ const MG = {
   backBridge: ["Glutes", "Hamstrings", "Back"], quadraplex: ["Back", "Glutes", "Abs"], gluteBridge: ["Glutes", "Hamstrings"], rdl: ["Hamstrings", "Glutes", "Back"],
   split: ["Quads", "Glutes"], bulgarian: ["Quads", "Glutes"], benchSquat: ["Quads", "Glutes"], airSquat: ["Quads", "Glutes"],
   squatThrust: ["Quads", "Chest", "Abs"], hrpu: ["Chest", "Triceps", "Shoulders"], calfRaise: ["Calves"],
-  diamondPush: ["Triceps", "Chest", "Shoulders"], sphinxPush: ["Triceps", "Abs"], bandPushdown: ["Triceps"]
+  diamondPush: ["Triceps", "Chest", "Shoulders"], sphinxPush: ["Triceps", "Abs"], bandPushdown: ["Triceps"],
+  tfRow: ["Back", "Biceps", "Forearms"], tfLatPull: ["Back", "Biceps"], tfCurl: ["Biceps", "Forearms"], tfTriExt: ["Triceps"], tfKickback: ["Triceps"],
+  tfLateral: ["Shoulders"], tfRearFly: ["Shoulders", "Back"], tfShrug: ["Back", "Forearms"], tfHighRow: ["Shoulders", "Back"], tfShoulderPress: ["Shoulders", "Triceps"],
+  deadBug: ["Abs"], hingeRDL: ["Hamstrings", "Glutes", "Back"], ytRaise: ["Shoulders", "Back"], doorLatPull: ["Back", "Biceps"]
 };
 
 const RANKS = ["Deckhand", "Able Seaman", "Bosun's Mate", "Bosun", "Quartermaster", "First Mate", "Captain", "Commodore", "Admiral", "Legend of the Seven Seas"];

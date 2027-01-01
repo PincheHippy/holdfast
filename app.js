@@ -143,11 +143,23 @@ const treadPlan = k => { const id = cardioFor(k); return { name: 'Treadmill', ic
 const isExtra = pk => pk === 'T' || !!(PLANS[pk] && PLANS[pk].extra);
 const extraDone = (k, pk) => S.sessions.some(s => s.date === k && s.completed && s.plan === pk);
 const phaseIdx = (k = dkey()) => Math.max(0, Math.min(3, Math.floor(daysBetween(S.startDate, k) / 91)));
-/* a day's plan with this phase's harder swaps applied */
+const curEquip = () => Object.assign({ db: true, band: true, tf: false }, S.settings.equip || {});
+/* swap a move for one that fits the equipment you have */
+function equipFor(id) {
+  const alt = EQUIP_ALTS[id], eq = curEquip();
+  if (!alt || eq[alt.need]) return id;
+  return eq.tf ? alt.tf : alt.none;
+}
+/* a day's plan with this phase's harder swaps and your equipment applied (no move twice in one day) */
 function planFor(pk, k = dkey()) {
   if (pk === 'T') return treadPlan(k);
-  const p = PLANS[pk], sw = PHASES[phaseIdx(k)].swaps;
-  return Object.assign({}, p, { items: p.items.map(([id, r]) => sw[id] ? [sw[id]] : [id, r]) });
+  const p = PLANS[pk], sw = PHASES[phaseIdx(k)].swaps, seen = new Set(), items = [];
+  p.items.forEach(([id, r]) => {
+    const ph = sw[id] || id, eid = equipFor(ph);
+    if (seen.has(eid)) return; seen.add(eid);
+    items.push(eid === id ? [id, r] : [eid]);
+  });
+  return Object.assign({}, p, { items });
 }
 function streak() {
   let k = dkey(); if (!doneOn(k)) k = addDays(k, -1);
@@ -457,6 +469,19 @@ function estMinutes(planKey) {
   let s = 0; steps.forEach(st => { s += st.secs || (st.kind === 'reps' || st.kind === 'weights' ? 45 : st.kind === 'intro' ? 20 : 0); });
   return Math.max(5, Math.round(s / 60));
 }
+function equipCard(prompt) {
+  const e = curEquip();
+  return `<div class="card ${prompt ? 'hero' : ''}" ${prompt ? 'style="margin-top:12px"' : ''}><b>🧰 ${prompt ? 'What equipment do you have?' : 'Equipment'}</b>
+    <div class="small muted" style="margin:2px 0 6px">Moves swap automatically to fit what you own. Change it any time in Settings.</div>
+    <div class="set-row"><span>🏋️ Dumbbells</span>${sw('eqDb', e.db)}</div>
+    <div class="set-row"><span>🎗️ Resistance bands + door anchor</span>${sw('eqBand', e.band)}</div>
+    <div class="set-row"><span>🛋️ Total Flex Compact (handles, ankle cuffs, foot plate)</span>${sw('eqTf', e.tf)}</div>
+    ${prompt ? '<button class="btn primary block" id="eqSave">Save my equipment</button>' : ''}</div>`;
+}
+function readEquip() {
+  S.settings.equip = { db: $('#eqDb').checked, band: $('#eqBand').checked, tf: $('#eqTf').checked };
+  S.settings.equipSet = true; save();
+}
 function treadCard(k, pre) {
   const id = cardioFor(k), done = cardioDone(k);
   return `<div class="card"><div class="row between"><div><b>🚶 Treadmill</b> <span class="small muted">separate session</span>
@@ -501,6 +526,7 @@ function renderToday() {
   const lt = lastTest(); const testDue = !lt || daysBetween(lt.date, k) >= 28;
   const weekStart = addDays(k, -parseKey(k).getDay());
   view.innerHTML = `
+  ${S.settings.equipSet ? '' : equipCard(true)}
   <div class="card hero" style="margin-top:12px">
     <div class="row between"><div class="day">${parseKey(k).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</div>
       <div class="small muted">Week ${wk} of 52 · Phase ${ph + 1}: ${PHASES[ph].name}</div></div>
@@ -532,6 +558,7 @@ function renderToday() {
   </div>
   <p class="small muted" style="text-align:center">Make the last 5 seconds of every long hold a real fight (7/10). Every burst is a 10.</p>`;
   $('#go').onclick = () => startWorkout(pk);
+  const es = $('#eqSave'); if (es) es.onclick = () => { readEquip(); toast('🧰 Equipment saved. Moves updated.'); render(); };
   const gt = $('#goT'); if (gt) gt.onclick = () => startWorkout('T');
   const ga = $('#goAB'); if (ga) ga.onclick = () => startWorkout('AB');
   const ex = $('#express'); if (ex) ex.onclick = () => startWorkout('X');
@@ -550,6 +577,7 @@ document.addEventListener('click', e => {
 /* ---------------- library ---------------- */
 const LIB_ORDER = ['tyson', 'pushHold', 'declinePush', 'pikePush', 'benchDip', 'split', 'bulgarian', 'benchSquat', 'rdl', 'gluteBridge', 'calfRaise', 'lsit', 'burst', 'hollow', 'handstand',
   'row', 'auRow', 'bandPulldown', 'curl', 'ohExt', 'diamondPush', 'sphinxPush', 'bandPushdown', 'lateralRaise', 'fly', 'shrug', 'facePull', 'pullApart', 'pallof',
+  'tfRow', 'tfLatPull', 'tfCurl', 'tfTriExt', 'tfKickback', 'tfLateral', 'tfRearFly', 'tfShrug', 'tfHighRow', 'tfShoulderPress', 'hingeRDL', 'ytRaise', 'doorLatPull', 'deadBug',
   'crucifix', 'holdSeries', 'sideRaises',
   'milCircuit', 'hrpu', 'airSquat', 'squatThrust', 'climber', 'plank', 'armyCore', 'bentLeg', 'sideL', 'backBridge', 'quadraplex',
   'inclineWalk', 'walkIntervals', 'longWalk', 'warmup'];
@@ -654,6 +682,7 @@ function renderSettings() {
     <div class="small muted" style="margin-top:8px">Links through Android's Health Connect. Workouts and weigh-ins go to Samsung Health; steps and weigh-ins come back.
       In Samsung Health, also turn on <b>Settings → Health Connect</b> sync.</div>
   </div>` : ''}
+  ${equipCard(false)}
   <div class="card">
     <b>🎯 Body goal</b>
     <div class="set-row"><span>Starting weight (lb)</span><input type="number" inputmode="decimal" id="bStart" value="${S.body.start}" style="width:110px"></div>
@@ -713,6 +742,7 @@ function renderSettings() {
     if (rm.on) toast(r === 'ok' ? `⏰ Daily reminder set for ${$('#rmTime').value}` : r === 'permission' ? 'Allow notifications, then flip the switch again.' : 'Reminder saved.');
   };
   if (N) { $('#rmOn').onchange = applyRm; $('#rmTime').onchange = applyRm; }
+  ['#eqDb', '#eqBand', '#eqTf'].forEach(s => { $(s).onchange = () => { readEquip(); toast('🧰 Equipment updated. Moves swapped to match.'); }; });
   $('#pStart').onchange = e => {
     const v = e.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v === S.startDate) return;
     modal(`<h3>Start on ${fmtDate(v)}?</h3><p class="small muted">Week 1 and your streak will count from ${fmtDate(v)}. Workouts, habits and XP logged before then are cleared; your latest weigh-in and push-up test carry over.</p>`,
