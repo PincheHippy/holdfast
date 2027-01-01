@@ -143,6 +143,27 @@ function streak() {
 }
 const lastTest = () => S.tests[S.tests.length - 1];
 
+/* Program start: everything dated before it is cleared; the latest setup weight and push-up test carry over to day 1. */
+function applyStart(newStart) {
+  const before = d => d < newStart, byDate = (a, b) => a.date < b.date ? -1 : 1;
+  S.startDate = newStart;
+  S.sessions = S.sessions.filter(s => !before(s.date));
+  [S.habits, S.overrides].forEach(o => Object.keys(o).forEach(d => { if (before(d)) delete o[d]; }));
+  const preW = S.body.log.filter(x => before(x.date)).sort(byDate);
+  S.body.log = S.body.log.filter(x => !before(x.date));
+  if (preW.length && !S.body.log.some(x => x.date === newStart)) S.body.log.push({ date: newStart, lb: preW[preW.length - 1].lb });
+  const preT = S.tests.filter(t => before(t.date)).sort(byDate);
+  S.tests = S.tests.filter(t => !before(t.date));
+  if (preT.length && !S.tests.some(t => t.date === newStart)) S.tests.push({ date: newStart, secs: preT[preT.length - 1].secs });
+  S.tests.sort(byDate);
+  S.best = {}; S.clean = {};
+  if (S.tests.length) S.best.pushHold = Math.max(...S.tests.map(t => t.secs));
+  S.xp = S.sessions.reduce((a, s) => a + (s.xp || 0), 0) + 25 * S.tests.length
+    + Object.values(S.habits).reduce((a, h) => a + Object.values(h).filter(Boolean).length * 5, 0);
+  save();
+}
+const preStart = () => dkey() < S.startDate;
+
 /* ---------------- body & habits ---------------- */
 const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
 const curKg = () => ((bodyStats() || {}).trend || S.body.start) * 0.45359;
@@ -384,7 +405,7 @@ function renderWelcome() {
     S.body.log = [{ date: dkey(), lb: a }]; save(); return true;
   };
   $('#startTest').onclick = () => { if (goalsOk()) startTest(true); };
-  $('#skipTest').onclick = () => { if (!goalsOk()) return; S.onboarded = true; S.tier = 1; S.startDate = dkey(); save(); render(); };
+  $('#skipTest').onclick = () => { if (!goalsOk()) return; S.onboarded = true; S.tier = 1; S.startDate = dkey(); save(); nyCheck(); render(); };
 }
 
 /* ---------------- today ---------------- */
@@ -393,7 +414,29 @@ function estMinutes(planKey) {
   let s = 0; steps.forEach(st => { s += st.secs || (st.kind === 'reps' || st.kind === 'weights' ? 45 : st.kind === 'intro' ? 20 : 0); });
   return Math.max(5, Math.round(s / 60));
 }
+function renderPreStart() {
+  const s = S.startDate, pk = planKeyFor(s), plan = PLANS[pk], days = daysBetween(dkey(), s);
+  view.innerHTML = `
+  <div class="card hero" style="margin-top:12px">
+    <div class="day">Program starts ${days === 1 ? 'tomorrow' : `in ${days} days`}</div>
+    <div class="title">🎆 Day 1: ${parseKey(s).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</div>
+    <div class="muted small">Nothing counts until then, so today isn't a missed day. Rest up.</div>
+    <h3>${plan.icon} First up: ${plan.name}</h3>
+    <div class="small muted">${plan.blurb} · ~${estMinutes(pk)} min</div>
+    <div class="exlist" style="margin-top:6px">
+      ${plan.items.filter(([id]) => id !== 'warmup' || S.settings.warmup).map(([id, r]) => `
+        <div class="ex" data-open="${id}"><div class="ico">${EX[id].icon}</div><div><div class="nm">${EX[id].name}</div><div class="dt">${exDetail(id, r)}</div></div><div class="go">›</div></div>`).join('')}
+    </div>
+  </div>
+  <div class="card"><b>Before day 1</b><ul class="cues small">
+    <li>Gear check: dumbbells, a resistance band with a door anchor, two sturdy chairs, a towel, and the treadmill.</li>
+    <li>Weigh in first thing on day 1, after the bathroom and before eating.</li>
+    <li>Watch the demo videos for ${plan.name} tonight (tap any move above).</li>
+  </ul></div>`;
+  view.querySelectorAll('[data-open]').forEach(el => el.onclick = () => { tab = 'library'; go('library'); openDetail(el.dataset.open); });
+}
 function renderToday() {
+  if (preStart()) return renderPreStart();
   const k = dkey(), pk = planKeyFor(k), plan = PLANS[pk];
   const done = doneOn(k);
   const wk = Math.floor(daysBetween(S.startDate, k) / 7) + 1;
@@ -425,7 +468,7 @@ function renderToday() {
   <div class="card">
     <div class="row between"><b>This week</b><span class="small muted">🔥 ${streak()} day streak</span></div>
     <div class="week">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(weekStart, i); const p = PLANS[planKeyFor(d)];
-      return `<div class="${d === k ? 'today' : ''} ${doneOn(d) ? 'hit' : ''}">${DAY_SHORT[i]}<b>${doneOn(d) ? '✅' : p.icon}</b></div>`; }).join('')}</div>
+      return `<div class="${d === k ? 'today' : ''} ${doneOn(d) ? 'hit' : ''} ${d < S.startDate ? 'pre' : ''}">${DAY_SHORT[i]}<b>${doneOn(d) ? '✅' : d < S.startDate ? '·' : p.icon}</b></div>`; }).join('')}</div>
   </div>
   <p class="small muted" style="text-align:center">Make the last 5 seconds of every long hold a real fight (7/10). Every burst is a 10.</p>`;
   $('#go').onclick = () => startWorkout(pk);
@@ -568,6 +611,11 @@ function renderSettings() {
     <div class="small muted">Sets every move to this level. You can fine-tune each move in Moves.</div>
   </div>
   <div class="card">
+    <b>📅 Program start</b>
+    <div class="set-row"><span>Start date</span><input type="date" id="pStart" value="${S.startDate}" style="width:170px"></div>
+    <div class="small muted">Week 1 and your streak count from this day. Changing it clears anything logged before the new date.</div>
+  </div>
+  <div class="card">
     <b>Backup</b>
     <div class="small muted">Your data lives only on this phone. Share a backup to keep it safe.</div>
     <button class="btn block" id="exp">📤 Share backup</button>
@@ -599,6 +647,11 @@ function renderSettings() {
     if (rm.on) toast(r === 'ok' ? `⏰ Daily reminder set for ${$('#rmTime').value}` : r === 'permission' ? 'Allow notifications, then flip the switch again.' : 'Reminder saved.');
   };
   if (N) { $('#rmOn').onchange = applyRm; $('#rmTime').onchange = applyRm; }
+  $('#pStart').onchange = e => {
+    const v = e.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v === S.startDate) return;
+    modal(`<h3>Start on ${fmtDate(v)}?</h3><p class="small muted">Week 1 and your streak will count from ${fmtDate(v)}. Workouts, habits and XP logged before then are cleared; your latest weigh-in and push-up test carry over.</p>`,
+      [{ label: 'Cancel', fn: () => { e.target.value = S.startDate; } }, { label: 'Set start', cls: 'primary', fn: () => { applyStart(v); setTimeout(() => { toast(`📅 Program starts ${fmtDate(v)}`); renderSettings(); renderTop(); }, 30); } }]);
+  };
   view.querySelectorAll('[data-all]').forEach(b => b.onclick = () => {
     S.tier = +b.dataset.all; S.levels = {}; S.clean = {}; save(); renderSettings(); toast(`All moves set to ${LEVEL_NAMES[S.tier]}`);
   });
@@ -1025,7 +1078,7 @@ function finishTest(el) {
   const first = P.onboarding || !S.onboarded;
   if (first) { S.onboarded = true; S.tier = tier; S.levels = {}; S.startDate = dkey(); }
   S.best.pushHold = Math.max(S.best.pushHold || 0, secs);
-  save(); addXP(25);
+  save(); addXP(25); nyCheck();
   const msg = ['Under 15 s: start on the easier versions.', '15–30 s: about average. Run the plan as written.', '30–60 s: strong. Add a backpack or feet up.', 'Over a minute: ready for the full L-sit and wall handstand.'][tier];
   native.say(`${secs} seconds.`);
   player.innerHTML = `<div class="p-center"><div class="levelup"><div class="emoji">📏</div><h2>${secs} seconds</h2>
@@ -1045,6 +1098,10 @@ window.handleBack = () => {
   return false;
 };
 window.onAppResume = () => { if (player.classList.contains('hidden')) render(); health.sync(); };
+
+/* One-time: anyone set up during 2026 starts their program fresh on New Year's Day 2027. */
+function nyCheck() { if (S.onboarded && !S.nyStart && S.startDate <= '2026-12-31') { applyStart('2027-01-01'); S.nyStart = true; save(); } }
+nyCheck();
 
 render();
 health.sync();
