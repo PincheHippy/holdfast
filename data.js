@@ -286,6 +286,178 @@ const EX = {
     videos: [["9FwV5CKn9-Y", "Chair sit to stand"], ["vq5-vdgJc0I", "First pistol squat progression"], ["PZlLHZ4Venw", "Pistol squat: 4 steps"]]
   },
 
+  /* ---------- full-body gap fillers ---------- */
+  lateralRaise: {
+    name: "DB Lateral Raise", icon: "🪽", type: "weights", muscles: "Side delts (shoulder width)",
+    rest: 45, sets: 2, lo: 12, hi: 15, step: 2.5, startWeight: 10,
+    cues: ["Stand tall, slight bend in the elbows.", "Raise the dumbbells out to the sides to shoulder height, leading with your elbows.", "Lower slowly. Light weight, no swinging.", "Side delts are what make your shoulders look wide."],
+    mistakes: ["Swinging the weight up.", "Shrugging.", "Going above shoulder height."],
+    videos: [["PzsMitRdI_8", "Lateral raise in 2 min"], ["Y29xKcze8Ik", "Form tutorial"]]
+  },
+  curl: {
+    name: "DB Curl + Hammer Curl", icon: "💪", type: "weights", muscles: "Biceps · brachialis · forearms",
+    rest: 45, sets: 2, lo: 10, hi: 12, step: 5, startWeight: 20,
+    cues: ["Set 1: palms up (regular curl). Set 2: palms facing each other (hammer curl).", "Elbows pinned to your sides. Curl up, squeeze, lower slowly.", "Hammer curls also build the brachialis and forearms for thicker arms."],
+    mistakes: ["Swinging your body.", "Elbows drifting forward.", "Dropping the weight on the way down."],
+    videos: [["XE_pHwbst04", "Dumbbell curl form"], ["BRVDS6HVR9Q", "Hammer curls"]]
+  },
+  ohExt: {
+    name: "DB Overhead Triceps Ext", icon: "🔱", type: "weights", muscles: "Triceps (long head)",
+    rest: 45, sets: 2, lo: 10, hi: 12, step: 5, startWeight: 25,
+    cues: ["Hold one dumbbell with both hands over your head.", "Lower it behind your head by bending your elbows, keep elbows pointing up.", "Press back up. Overhead is the only way to fully stretch the triceps' long head.", "Triceps are about two-thirds of your upper arm."],
+    mistakes: ["Elbows flaring way out.", "Arching your lower back.", "Going too heavy too soon."],
+    videos: [["-Vyt2QdsR7E", "Standing overhead extension"], ["nRiJVZDpdL0", "Triceps extensions"]]
+  },
+  rdl: {
+    name: "DB Romanian Deadlift", icon: "🦵", type: "weights", muscles: "Hamstrings · glutes · lower back",
+    rest: 60, sets: 2, lo: 10, hi: 12, step: 5, startWeight: 30,
+    cues: ["Dumbbells in front of your thighs, soft knees.", "Push your hips BACK and slide the weights down your legs with a flat back.", "Stop when you feel a big hamstring stretch (around mid-shin), then drive your hips forward to stand.", "Hamstrings get skipped by most people. This fixes that."],
+    mistakes: ["Rounding your back.", "Squatting down instead of hinging.", "Weights drifting away from your legs."],
+    videos: [["hQgFixeXdZo", "Dumbbell RDL technique"], ["5WxMW-Fu5KU", "Quick demo"]]
+  },
+  gluteBridge: {
+    name: "Glute Bridge", icon: "🍑", type: "reps", muscles: "Glutes · hamstrings",
+    rest: 40,
+    levels: [
+      { v: "Two-leg bridge, 2-second squeeze at the top", sets: 2, lo: 12, hi: 15 },
+      { v: "Two-leg bridge, 3-second hold at the top", sets: 2, lo: 12, hi: 15 },
+      { v: "Single-leg bridge (per leg)", sets: 2, lo: 8, hi: 12 },
+      { v: "Hip thrust: shoulders on the couch, dumbbell on your hips", sets: 3, lo: 10, hi: 15 }
+    ],
+    cues: ["On your back, knees bent, feet flat and close to your butt.", "Drive through your heels and lift your hips until your body is straight from knees to shoulders.", "Squeeze your glutes hard at the top. Your glutes are the biggest muscle you have."],
+    mistakes: ["Arching your lower back instead of squeezing glutes.", "Pushing through your toes.", "Rushing the reps."],
+    videos: [["OUgsJ8-Vi0E", "Perfect glute bridge"], ["L9KZfxT654Y", "Quick form"]]
+  },
+  calfRaise: {
+    name: "Calf Raise", icon: "🦶", type: "reps", muscles: "Calves",
+    rest: 30,
+    levels: [
+      { v: "Both feet, on the floor", sets: 2, lo: 15, hi: 20 },
+      { v: "Both feet on a step, full stretch at the bottom", sets: 2, lo: 15, hi: 20 },
+      { v: "Single-leg on a step (per leg)", sets: 2, lo: 10, hi: 15 },
+      { v: "Single-leg on a step holding a dumbbell (per leg)", sets: 2, lo: 10, hi: 15 }
+    ],
+    cues: ["Hold a wall for balance. Rise up as high as you can, pause, lower slowly.", "First set straight-legged (works the big calf muscle). Second set with knees slightly bent (works the soleus underneath).", "Calves respond well to frequent training, so they show up twice a week."],
+    mistakes: ["Bouncing.", "Half reps.", "Rolling onto the outside of your foot."],
+    videos: [["pmRJrKfnosU", "Calf raise on a step"], ["ElcvJ0kjt6c", "Single-leg calf raise"]]
+  },
+  bandPulldown: {
+    name: "Band Lat Pulldown", icon: "🪂", type: "reps", muscles: "Lats (back width) · biceps",
+    rest: 45,
+    levels: [
+      { v: "Light band, kneeling", sets: 2, lo: 12, hi: 15 },
+      { v: "Medium band, kneeling", sets: 2, lo: 12, hi: 15 },
+      { v: "Heavy band", sets: 3, lo: 10, hi: 12 },
+      { v: "Heavy band, 3-second lowering", sets: 3, lo: 10, hi: 12 }
+    ],
+    cues: ["Anchor the band high (top of a door). Kneel facing it, arms straight up.", "Pull your elbows down to your sides like you're putting them in your back pockets.", "Pulling from above builds back WIDTH (the V-taper). If you get a pull-up bar, swap in slow pull-up negatives."],
+    mistakes: ["Leaning way back.", "Shrugging.", "Letting the band snap your arms up."],
+    videos: [["2K6U6ScTdUI", "Band lat pulldown"], ["BEHY9CwiWPI", "Lat pulldown setup at home"]]
+  },
+  pikePush: {
+    name: "Pike Push-Up", icon: "🔺", type: "reps", muscles: "Shoulders · triceps",
+    rest: 45,
+    levels: [
+      { v: "Hands on a bench, hips high", sets: 2, lo: 6, hi: 10 },
+      { v: "Floor pike push-up", sets: 2, lo: 6, hi: 10 },
+      { v: "Floor pike, deeper range", sets: 3, lo: 6, hi: 10 },
+      { v: "Feet up on a chair (elevated pike)", sets: 3, lo: 6, hi: 10 }
+    ],
+    cues: ["Hips high like an upside-down V, hands shoulder-width.", "Lower the top of your head toward the floor in front of your hands, elbows angled back.", "Press back up. This is the bridge to handstand push-ups."],
+    mistakes: ["Flattening into a regular push-up.", "Elbows flaring straight out.", "Crashing your head down."],
+    videos: [["eG20L9cl81w", "Pike push-ups made easy"], ["fXgou2W10ok", "Pike push-up progressions"]]
+  },
+  benchDip: {
+    name: "Bench Dip", icon: "🪑", type: "reps", muscles: "Triceps · chest · front delts",
+    rest: 45,
+    levels: [
+      { v: "Knees bent, feet close", sets: 2, lo: 6, hi: 10 },
+      { v: "Knees bent, feet farther out", sets: 2, lo: 8, hi: 12 },
+      { v: "Legs straight", sets: 3, lo: 8, hi: 12 },
+      { v: "Feet up on a second chair", sets: 3, lo: 8, hi: 12 }
+    ],
+    cues: ["Hands on the edge of a sturdy bench or chair behind you, fingers forward.", "Lower until your upper arms are about parallel to the floor, no deeper.", "Press back up. Keep your back close to the bench.", "Any shoulder pinch: stop and swap for overhead extensions."],
+    mistakes: ["Dropping too deep.", "Shoulders rolling forward.", "A chair that can slide."],
+    videos: [["rjdpMVtMehw", "Triceps dip on a chair"], ["E7WwqwD7NWE", "Beginner-friendly dips"]]
+  },
+  bulgarian: {
+    name: "Bulgarian Split Squat", icon: "🏔️", type: "reps", muscles: "Quads · glutes (one leg at a time)",
+    rest: 45,
+    levels: [
+      { v: "Back foot on the floor, hold a support (per leg)", sets: 2, lo: 8, hi: 10 },
+      { v: "Back foot on a bench, hold a support (per leg)", sets: 2, lo: 8, hi: 10 },
+      { v: "Back foot on a bench, no support (per leg)", sets: 2, lo: 8, hi: 12 },
+      { v: "Back foot on a bench, holding dumbbells (per leg)", sets: 3, lo: 8, hi: 12 }
+    ],
+    cues: ["Back foot up on a bench, front foot a big step forward.", "Drop straight down until your front thigh is about parallel.", "Drive up through your front heel. Do all reps on one leg, then switch."],
+    mistakes: ["Front foot too close to the bench.", "Front knee caving in.", "Bouncing off the bottom."],
+    videos: [["vgn7bSXkgkA", "Bulgarian split squat setup"], ["beqcqA6I0oM", "Bodyweight version"]]
+  },
+  declinePush: {
+    name: "Decline Push-Up", icon: "📐", type: "reps", muscles: "Upper chest · shoulders · triceps",
+    rest: 45,
+    levels: [
+      { v: "Regular floor push-ups", sets: 2, lo: 8, hi: 12 },
+      { v: "Feet on a low step", sets: 2, lo: 8, hi: 12 },
+      { v: "Feet on a chair", sets: 3, lo: 8, hi: 12 },
+      { v: "Feet on a chair, 3-second lowering", sets: 3, lo: 8, hi: 10 }
+    ],
+    cues: ["Feet up, hands on the floor a little wider than your shoulders.", "Body in one straight line. Lower your chest to the floor, press up.", "Feet up shifts the work to your upper chest and shoulders."],
+    mistakes: ["Hips sagging.", "Head dropping first.", "Half reps."],
+    videos: [["5QFjmotLfW4", "Decline push-up form"], ["QBlYp-EwHlo", "Quick demo"]]
+  },
+
+  /* ---------- Morning Abs (optional daily) ---------- */
+  crucifix: {
+    name: "Crucifix Crunch", icon: "✝️", type: "reps", muscles: "Upper + lower abs",
+    rest: 30,
+    levels: [
+      { v: "Knees bent, reach toward your heels", sets: 3, lo: 8, hi: 10 },
+      { v: "Knees bent, touch your heels", sets: 3, lo: 10, hi: 12 },
+      { v: "Legs straighter, touch your heels", sets: 3, lo: 12, hi: 15 },
+      { v: "Full crucifix, 1-second squeeze each rep", sets: 3, lo: 12, hi: 15 }
+    ],
+    cues: ["On your back, arms straight out to the sides, legs straight: a cross shape.", "Crunch in: shoulders up, knees in, reach both hands to your heels.", "Squeeze your abs for a second, then open back out slowly. Head stays off the floor; your abs lift, not your neck."],
+    mistakes: ["Yanking with your neck.", "Letting your head rest between reps.", "Rushing the way down."],
+    videos: [["PFYACey7wU8", "Crucifix crunch"], ["McgwK-u1gv0", "Quick demo"]]
+  },
+  legHold: { name: "Leg Hold", icon: "🦵", type: "move", muscles: "Lower abs",
+    cues: ["Hands under your hips, lift straight legs until your heels just clear the floor.", "Point your toes, keep breathing, hold."], mistakes: ["Lower back lifting."], videos: [["ANVdMDaYRts", "Flutter kicks & leg holds"]] },
+  hollowMove: { name: "Hollow Hold", icon: "🍌", type: "move", muscles: "Abs",
+    cues: ["Shoulders up, arms back past your head, lower back glued to the floor.", "If your back lifts, raise your legs a little higher."], mistakes: ["Lower back lifting."], videos: [["Xk-JcNj6lfY", "How to: hollow hold"]] },
+  flutter: { name: "Flutter Kicks", icon: "🌊", type: "move", muscles: "Lower abs · hip flexors",
+    cues: ["Stay in the hollow position and kick your legs in small, fast kicks a few inches up and down.", "Everything else stays tight. Shaking is your limit break. Don't stop."], mistakes: ["Big sloppy kicks.", "Lower back lifting."], videos: [["ANVdMDaYRts", "How to: flutter kicks"], ["ZEjloSZwXqI", "Quick demo"]] },
+  sideRaiseL: { name: "Side Plank Raise (left)", icon: "📏", type: "move", muscles: "Obliques",
+    cues: ["On your left elbow, feet stacked, body in a straight line.", "Lower your hips a few inches and lift back up. Slow, no bouncing. Bottom knee down if needed."], mistakes: ["Rolling forward.", "Bouncing."], videos: [["BWQRVB4LyFI", "Side plank hip dips"], ["LgaYt4Hi6-g", "Side plank with hip lifts"]] },
+  sideRaiseR: { name: "Side Plank Raise (right)", icon: "📏", type: "move", muscles: "Obliques",
+    cues: ["Switch to your right elbow.", "Hips down a few inches, back up to a straight line. Slow and steady."], mistakes: ["Rolling forward.", "Bouncing."], videos: [["BWQRVB4LyFI", "Side plank hip dips"]] },
+  holdSeries: {
+    name: "Ab Hold Series", icon: "🔥", type: "circuit", muscles: "Lower abs · full core",
+    moves: ["legHold", "hollowMove", "flutter"], roundRest: 45,
+    levels: [
+      { v: "20 seconds each, no rest", work: 20, rest: 0, rounds: 1 },
+      { v: "30 seconds each, no rest", work: 30, rest: 0, rounds: 1 },
+      { v: "30 seconds each, 2 rounds", work: 30, rest: 0, rounds: 2 },
+      { v: "40 seconds each, 2 rounds", work: 40, rest: 0, rounds: 2 }
+    ],
+    cues: ["Three holds back to back with no rest: leg hold, hollow hold, flutter kicks.", "Lower back stays pressed into the floor the whole time.", "Try to beat last week's time."],
+    mistakes: ["Lower back lifting.", "Holding your breath."],
+    videos: [["ANVdMDaYRts", "Flutter kicks & leg holds"], ["Xk-JcNj6lfY", "Hollow hold"]]
+  },
+  sideRaises: {
+    name: "Side Plank Raises", icon: "📏", type: "circuit", muscles: "Obliques",
+    moves: ["sideRaiseL", "sideRaiseR"], roundRest: 30,
+    levels: [
+      { v: "20 seconds each side (bottom knee down)", work: 20, rest: 10, rounds: 1 },
+      { v: "30 seconds each side", work: 30, rest: 10, rounds: 1 },
+      { v: "45 seconds each side", work: 45, rest: 10, rounds: 1 },
+      { v: "45 seconds each side, 2 rounds", work: 45, rest: 10, rounds: 2 }
+    ],
+    cues: ["Elbow under your shoulder, feet stacked, lift into a straight line.", "Lower your hips a few inches and lift back up, slow and controlled.", "Then switch sides."],
+    mistakes: ["Rolling forward.", "Bouncing."],
+    videos: [["BWQRVB4LyFI", "Side plank hip dips"], ["LgaYt4Hi6-g", "Side plank with hip lifts"]]
+  },
+
   /* ---------- Army PRT moves (used in circuits) ---------- */
   bentLeg: { name: "Bent-Leg Raise", icon: "🦿", type: "move", muscles: "Lower abs · hip flexors",
     cues: ["On your back, hands under your hips, knees bent 90°.", "Lift and lower your legs slowly. Keep your lower back pressed down."],
@@ -395,20 +567,45 @@ function intervals(n, mph, inc, label = "Brisk") {
   return s;
 }
 
-/* Day plans. item: [exerciseId, rounds override?] */
+/* Day plans. item: [exerciseId, rounds override?]. Every week hits all 11 muscle groups. */
 const PLANS = {
-  A: { name: "Push & Legs", icon: "🥊", blurb: "Tyson push-ups, push-up hold, split squat hold, bench squat.", items: [["warmup"], ["tyson", 2], ["pushHold", 3], ["split", 2], ["benchSquat"]] },
-  B: { name: "Back & Bands", icon: "🏋️", blurb: "Dumbbell row, Australian row, face pull, Pallof press.", items: [["warmup"], ["row"], ["auRow"], ["facePull", 2], ["pallof", 2]] },
+  A: { name: "Push & Legs", icon: "🥊", blurb: "Chest, shoulders, quads, hamstrings, calves.", items: [["warmup"], ["tyson", 2], ["split", 2], ["rdl"], ["calfRaise"]] },
+  B: { name: "Back & Arms", icon: "🏋️", blurb: "Back thickness + width, biceps, rear delts.", items: [["warmup"], ["row"], ["bandPulldown", 2], ["curl"], ["facePull", 2]] },
   C: { name: "Power & Core", icon: "⚡", blurb: "All-out bursts, hollow body, handstand, L-sit.", items: [["warmup"], ["burst"], ["hollow", 3], ["handstand", 3], ["lsit", 3]] },
-  S: { name: "Back & Shoulders", icon: "🦅", blurb: "Dumbbell row, reverse fly, shrug, band pull-apart.", items: [["warmup"], ["row"], ["fly", 2], ["shrug", 2], ["pullApart", 2]] },
+  D: { name: "Push & Legs II", icon: "🔱", blurb: "Chest, triceps, glutes, quads, calves.", items: [["warmup"], ["pushHold", 3], ["ohExt"], ["benchSquat"], ["gluteBridge", 2], ["calfRaise"]] },
+  S: { name: "Back & Shoulders", icon: "🦅", blurb: "Rows, side + rear delts, traps.", items: [["warmup"], ["auRow"], ["lateralRaise"], ["fly", 2], ["shrug", 2]] },
   M: { name: "Military Day", icon: "🪖", blurb: "Army-style circuit: push-ups, squats, squat thrusts, climbers, plank.", items: [["warmup"], ["milCircuit"]] },
   L: { name: "Army Core", icon: "🎖️", blurb: "Short Sunday: the Army's 4 for the Core.", items: [["armyCore"]] },
-  X: { name: "Express", icon: "⏱️", blurb: "Five-minute busy-day version. Medium effort.", items: [["pushHold", 1], ["split", 1], ["burst"]], easy: true }
+  X: { name: "Express", icon: "⏱️", blurb: "Five-minute busy-day version. Medium effort.", items: [["pushHold", 1], ["split", 1], ["burst"]], easy: true },
+  AB: { name: "Morning Abs", icon: "🔥", blurb: "Crucifix crunches, the hold series, side plank raises.", items: [["crucifix"], ["holdSeries"], ["sideRaises"]], extra: true }
 };
 /* Sunday..Saturday */
-const WEEK = ["L", "A", "B", "C", "A", "S", "M"];
+const WEEK = ["L", "A", "B", "C", "D", "S", "M"];
 /* Separate treadmill session suggested for each day (Sunday..Saturday) */
 const CARDIO = ["longWalk", "inclineWalk", "inclineWalk", "walkIntervals", "inclineWalk", "inclineWalk", "inclineWalk"];
 const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/* The year in four ~13-week phases (counted from your program start). Later phases swap in harder moves. */
+const PHASES = [
+  { name: "Foundation", blurb: "Learn every move, build strength across your whole body.", swaps: {} },
+  { name: "Build", blurb: "Bulgarian split squats, pike push-ups and dips add muscle.", swaps: { split: "bulgarian", pushHold: "pikePush", ohExt: "benchDip" } },
+  { name: "Strength", blurb: "Decline push-ups for upper chest; pistol and L-sit work.", swaps: { split: "bulgarian", tyson: "declinePush", pushHold: "pikePush", ohExt: "benchDip" } },
+  { name: "Skills", blurb: "Tyson push-ups return; handstand, L-sit and pistol push toward Final levels.", swaps: { split: "bulgarian", pushHold: "pikePush", ohExt: "benchDip" } }
+];
+
+/* The 11 major muscle groups, and which exercises train them (for the weekly coverage chart) */
+const MUSCLES = ["Shoulders", "Chest", "Back", "Biceps", "Triceps", "Forearms", "Abs", "Glutes", "Quads", "Hamstrings", "Calves"];
+const MG = {
+  tyson: ["Chest", "Shoulders", "Triceps", "Abs"], pushHold: ["Chest", "Shoulders", "Triceps", "Abs"], declinePush: ["Chest", "Shoulders", "Triceps"],
+  pikePush: ["Shoulders", "Triceps"], benchDip: ["Triceps", "Chest"], ohExt: ["Triceps"], handstand: ["Shoulders", "Triceps", "Abs"],
+  lateralRaise: ["Shoulders"], fly: ["Shoulders", "Back"], facePull: ["Shoulders", "Back"], pullApart: ["Shoulders", "Back"],
+  row: ["Back", "Biceps", "Forearms"], auRow: ["Back", "Biceps", "Forearms"], bandPulldown: ["Back", "Biceps"], shrug: ["Back", "Forearms"],
+  curl: ["Biceps", "Forearms"], burst: ["Back", "Chest", "Shoulders", "Forearms"],
+  hollow: ["Abs"], lsit: ["Abs", "Triceps", "Shoulders"], pallof: ["Abs"], crucifix: ["Abs"], legHold: ["Abs"], hollowMove: ["Abs"], flutter: ["Abs"],
+  sideRaiseL: ["Abs"], sideRaiseR: ["Abs"], bentLeg: ["Abs"], sideL: ["Abs"], sideR: ["Abs"], plank: ["Abs", "Shoulders"], climber: ["Abs", "Shoulders"],
+  backBridge: ["Glutes", "Hamstrings", "Back"], quadraplex: ["Back", "Glutes", "Abs"], gluteBridge: ["Glutes", "Hamstrings"], rdl: ["Hamstrings", "Glutes", "Back"],
+  split: ["Quads", "Glutes"], bulgarian: ["Quads", "Glutes"], benchSquat: ["Quads", "Glutes"], airSquat: ["Quads", "Glutes"],
+  squatThrust: ["Quads", "Chest", "Abs"], hrpu: ["Chest", "Triceps", "Shoulders"], calfRaise: ["Calves"]
+};
 
 const RANKS = ["Deckhand", "Able Seaman", "Bosun's Mate", "Bosun", "Quartermaster", "First Mate", "Captain", "Commodore", "Admiral", "Legend of the Seven Seas"];

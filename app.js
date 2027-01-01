@@ -135,10 +135,20 @@ function addXP(n) {
   if (after > before) setTimeout(() => modal(`<div class="levelup"><div class="emoji">⚓</div><h2>Rank up!</h2><p>You're now <b style="color:var(--green)">${RANKS[after]}</b>.</p></div>`, [{ label: 'Aye!', cls: 'primary' }]), 400);
 }
 const planKeyFor = k => S.overrides[k] || WEEK[parseKey(k).getDay()];
-const doneOn = k => S.sessions.some(s => s.date === k && s.completed && s.plan !== 'T');
+const doneOn = k => S.sessions.some(s => s.date === k && s.completed && !isExtra(s.plan));
 const cardioDone = k => S.sessions.some(s => s.date === k && s.completed && s.plan === 'T');
 const cardioFor = k => CARDIO[parseKey(k).getDay()];
 const treadPlan = k => { const id = cardioFor(k); return { name: 'Treadmill', icon: EX[id].icon, blurb: EX[id].name, items: [[id]], cardio: true }; };
+/* extras (treadmill, Morning Abs) are logged separately and don't count toward the main streak */
+const isExtra = pk => pk === 'T' || !!(PLANS[pk] && PLANS[pk].extra);
+const extraDone = (k, pk) => S.sessions.some(s => s.date === k && s.completed && s.plan === pk);
+const phaseIdx = (k = dkey()) => Math.max(0, Math.min(3, Math.floor(daysBetween(S.startDate, k) / 91)));
+/* a day's plan with this phase's harder swaps applied */
+function planFor(pk, k = dkey()) {
+  if (pk === 'T') return treadPlan(k);
+  const p = PLANS[pk], sw = PHASES[phaseIdx(k)].swaps;
+  return Object.assign({}, p, { items: p.items.map(([id, r]) => sw[id] ? [sw[id], 2] : [id, r]) });
+}
 function streak() {
   let k = dkey(); if (!doneOn(k)) k = addDays(k, -1);
   let n = 0; while (doneOn(k)) { n++; k = addDays(k, -1); }
@@ -287,6 +297,35 @@ function weightChart(st) {
     <text x="2" y="${ys(hi - 2) + 4}" fill="#a39cb5" font-size="10">${Math.round(hi - 2)}</text>
   </svg></div>`;
 }
+function muscleSets(from, to) {
+  const c = {}; MUSCLES.forEach(m => { c[m] = 0; });
+  S.sessions.filter(s => s.date >= from && s.date <= to).forEach(s => Object.keys(s.results || {}).forEach(id => {
+    const ex = EX[id], r = s.results[id]; if (!ex) return;
+    if (ex.type === 'circuit') {
+      const d = r.done || 0, per = Math.floor(d / ex.moves.length), rem = d % ex.moves.length;
+      ex.moves.forEach((m, i) => (MG[m] || []).forEach(g => { c[g] += per + (i < rem ? 1 : 0); }));
+      return;
+    }
+    const n = (r.holds && r.holds.length) || (r.sets && r.sets.length) || r.bursts || 0;
+    (MG[id] || []).forEach(g => { c[g] += n; });
+  }));
+  return c;
+}
+function musclesCard() {
+  const k = dkey(), ws = addDays(k, -parseKey(k).getDay()), c = muscleSets(ws, addDays(ws, 6));
+  const max = Math.max(8, ...Object.values(c)), zero = MUSCLES.filter(m => !c[m]);
+  return `<div class="card"><b>💪 Muscles this week</b><div class="small muted" style="margin:2px 0 8px">Sets per muscle group, Sun → Sat. Aim for 4+ each week.</div>
+    ${MUSCLES.map(m => `<div class="row" style="gap:8px;margin:4px 0"><span class="small" style="width:84px">${m}</span>
+      <div class="goalbar" style="flex:1;margin:0"><i style="width:${c[m] / max * 100}%;${c[m] ? '' : 'background:none'}"></i></div>
+      <span class="small" style="width:26px;text-align:right;${c[m] ? '' : 'color:var(--red)'}">${c[m]}</span></div>`).join('')}
+    <div class="small muted" style="margin-top:6px">${zero.length === MUSCLES.length ? 'Fills in as you train. The weekly plan covers all 11.' : zero.length ? `Still at zero: <b style="color:var(--red)">${zero.join(', ')}</b>. The rest of this week's plan should cover them.` : '✅ Every muscle group trained this week.'}</div></div>`;
+}
+function yearCard() {
+  const ph = phaseIdx();
+  return `<div class="card"><b>🗺️ Your year</b><div class="small muted" style="margin:2px 0 6px">Four phases of about 13 weeks. Harder moves rotate in automatically.</div>
+    ${PHASES.map((p, i) => { const a = addDays(S.startDate, 91 * i), b = addDays(S.startDate, 91 * (i + 1) - 1);
+      return `<div class="summary-line" style="${i === ph ? 'color:var(--green)' : i < ph ? 'opacity:.55' : ''}"><span>${i < ph ? '✅' : i === ph ? '▶' : '○'} <b>${i + 1}. ${p.name}</b><div class="small muted">${p.blurb}</div></span><span class="small" style="white-space:nowrap">${fmtDate(a)} – ${fmtDate(b)}</span></div>`; }).join('')}</div>`;
+}
 function bodyCard() {
   const st = bodyStats();
   let advice = "Log your weight a few mornings a week. After two weeks you'll see your real rate of loss here.";
@@ -379,7 +418,7 @@ function renderWelcome() {
   </div>
   <div class="card">
     <h3>The week</h3>
-    ${['A', 'B', 'C', 'S', 'M', 'L'].map(k => `<div class="row" style="margin:6px 0"><span style="font-size:22px">${PLANS[k].icon}</span><div><b>${PLANS[k].name}</b><div class="small muted">${WEEK.map((w, i) => w === k ? DAY_SHORT[i] : null).filter(Boolean).join(' · ')} — ${PLANS[k].blurb}</div></div></div>`).join('')}
+    ${['A', 'B', 'C', 'D', 'S', 'M', 'L'].map(k => `<div class="row" style="margin:6px 0"><span style="font-size:22px">${PLANS[k].icon}</span><div><b>${PLANS[k].name}</b><div class="small muted">${WEEK.map((w, i) => w === k ? DAY_SHORT[i] : null).filter(Boolean).join(' · ')} — ${PLANS[k].blurb}</div></div></div>`).join('')}
     <div class="small muted" style="margin-top:6px">Each main routine is about 10–15 minutes. The treadmill is a separate session you can do any time of day.</div>
   </div>
   <div class="card warnbox">
@@ -425,8 +464,14 @@ function treadCard(k, pre) {
     ${pre ? '' : done ? '<span class="done-badge">✅ Done</span>' : '<button class="btn small primary" id="goT">▶ Start</button>'}</div>
     ${done && !pre ? '<button class="btn small block" id="goT">Go again</button>' : ''}</div>`;
 }
+function absCard(k, pre) {
+  const done = extraDone(k, 'AB');
+  return `<div class="card"><div class="row between"><div><b>🔥 Morning Abs</b> <span class="small muted">optional · ~${estMinutes('AB')} min</span>
+      <div class="small muted">Crucifix crunches, the hold series, side plank raises.</div></div>
+    ${pre ? '' : done ? '<span class="done-badge">✅ Done</span>' : '<button class="btn small primary" id="goAB">▶ Start</button>'}</div></div>`;
+}
 function renderPreStart() {
-  const s = S.startDate, pk = planKeyFor(s), plan = PLANS[pk], days = daysBetween(dkey(), s);
+  const s = S.startDate, pk = planKeyFor(s), plan = planFor(pk, s), days = daysBetween(dkey(), s);
   view.innerHTML = `
   <div class="card hero" style="margin-top:12px">
     <div class="day">Program starts ${days === 1 ? 'tomorrow' : `in ${days} days`}</div>
@@ -440,6 +485,7 @@ function renderPreStart() {
     </div>
   </div>
   ${treadCard(s, true)}
+  ${absCard(s, true)}
   <div class="card"><b>Before day 1</b><ul class="cues small">
     <li>Gear check: dumbbells, a resistance band with a door anchor, a sturdy table or low bar for rows, a bench or chair, and a towel.</li>
     <li>Weigh in first thing on day 1, after the bathroom and before eating.</li>
@@ -449,7 +495,7 @@ function renderPreStart() {
 }
 function renderToday() {
   if (preStart()) return renderPreStart();
-  const k = dkey(), pk = planKeyFor(k), plan = PLANS[pk];
+  const k = dkey(), pk = planKeyFor(k), plan = planFor(pk, k), ph = phaseIdx(k);
   const done = doneOn(k);
   const wk = Math.floor(daysBetween(S.startDate, k) / 7) + 1;
   const lt = lastTest(); const testDue = !lt || daysBetween(lt.date, k) >= 28;
@@ -457,7 +503,7 @@ function renderToday() {
   view.innerHTML = `
   <div class="card hero" style="margin-top:12px">
     <div class="row between"><div class="day">${parseKey(k).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</div>
-      <div class="small muted">${wk <= 12 ? `Week ${wk} of 12` : `Week ${wk}`}</div></div>
+      <div class="small muted">Week ${wk} of 52 · Phase ${ph + 1}: ${PHASES[ph].name}</div></div>
     <div class="title">${plan.icon} ${plan.name}</div>
     <div class="muted small">${plan.blurb} · ~${estMinutes(pk)} min</div>
     <div class="exlist" style="margin-top:8px">
@@ -473,6 +519,7 @@ function renderToday() {
     </div>
   </div>
   ${treadCard(k, false)}
+  ${absCard(k, false)}
   ${habitsCard()}
   ${['none', 'partial'].includes(healthState()) && !S.health.hideBanner ? `<div class="card"><div class="row between"><div><b>❤️ Link Samsung Health</b><div class="small muted">Send workouts & weigh-ins, pull in your steps.</div></div>
     <div class="row" style="gap:6px"><button class="btn small" id="hcHide">Later</button><button class="btn small primary" id="hcLink">Link</button></div></div></div>` : ''}
@@ -486,9 +533,10 @@ function renderToday() {
   <p class="small muted" style="text-align:center">Make the last 5 seconds of every long hold a real fight (7/10). Every burst is a 10.</p>`;
   $('#go').onclick = () => startWorkout(pk);
   const gt = $('#goT'); if (gt) gt.onclick = () => startWorkout('T');
+  const ga = $('#goAB'); if (ga) ga.onclick = () => startWorkout('AB');
   const ex = $('#express'); if (ex) ex.onclick = () => startWorkout('X');
   $('#swap').onclick = () => modal(`<h3>Swap today's workout</h3><p class="small muted">Changes today only.</p>
-    ${['A', 'B', 'C', 'S', 'M', 'L', 'X'].map(p => `<button class="btn block" data-swap="${p}">${PLANS[p].icon} ${PLANS[p].name}</button>`).join('')}`, [{ label: 'Cancel' }]);
+    ${['A', 'B', 'C', 'D', 'S', 'M', 'L', 'X'].map(p => `<button class="btn block" data-swap="${p}">${PLANS[p].icon} ${PLANS[p].name}</button>`).join('')}`, [{ label: 'Cancel' }]);
   const t = $('#test'); if (t) t.onclick = () => startTest(false);
   const hl = $('#hcLink'); if (hl) hl.onclick = () => health.connect();
   const hh = $('#hcHide'); if (hh) hh.onclick = () => { S.health.hideBanner = true; save(); render(); };
@@ -500,7 +548,9 @@ document.addEventListener('click', e => {
 });
 
 /* ---------------- library ---------------- */
-const LIB_ORDER = ['tyson', 'pushHold', 'split', 'benchSquat', 'lsit', 'burst', 'hollow', 'handstand', 'row', 'auRow', 'fly', 'shrug', 'facePull', 'pullApart', 'pallof',
+const LIB_ORDER = ['tyson', 'pushHold', 'declinePush', 'pikePush', 'benchDip', 'split', 'bulgarian', 'benchSquat', 'rdl', 'gluteBridge', 'calfRaise', 'lsit', 'burst', 'hollow', 'handstand',
+  'row', 'auRow', 'bandPulldown', 'curl', 'ohExt', 'lateralRaise', 'fly', 'shrug', 'facePull', 'pullApart', 'pallof',
+  'crucifix', 'holdSeries', 'sideRaises',
   'milCircuit', 'hrpu', 'airSquat', 'squatThrust', 'climber', 'plank', 'armyCore', 'bentLeg', 'sideL', 'backBridge', 'quadraplex',
   'inclineWalk', 'walkIntervals', 'longWalk', 'warmup'];
 function renderLibrary() {
@@ -569,11 +619,13 @@ function renderProgress() {
     <div class="stat"><b>${comp.length}</b><span>workouts</span></div>
   </div>
   ${bodyCard()}
+  ${musclesCard()}
+  ${yearCard()}
   <div class="card"><b>Last 10 weeks</b><div class="small muted" style="margin:2px 0 8px">Sun → Sat</div><div class="heat">${heat}</div></div>
   <div class="card chart"><div class="row between"><b>Push-up test</b><button class="btn small" id="test">Retest</button></div>${testChart()}</div>
   <div class="card"><b>Levels & bests</b><table class="t">
-    ${['tyson', 'pushHold', 'split', 'benchSquat', 'lsit', 'hollow', 'handstand', 'auRow', 'facePull', 'pallof', 'milCircuit', 'armyCore', 'inclineWalk', 'walkIntervals', 'longWalk'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}<div class="small muted">${LEVEL_NAMES[level(id)]}${S.best[id] ? ` · best ${S.best[id]}${EX[id].type === 'reps' ? ' reps' : 's'}` : ''}</div></td><td>${['🌱', '🌿', '🌳', '🐉'][level(id)]}</td></tr>`).join('')}
-    ${['row', 'fly', 'shrug'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}</td><td>${weightOf(id)} lb</td></tr>`).join('')}
+    ${['tyson', 'pushHold', 'split', 'benchSquat', 'gluteBridge', 'calfRaise', 'lsit', 'hollow', 'handstand', 'auRow', 'bandPulldown', 'facePull', 'crucifix', 'holdSeries', 'milCircuit', 'armyCore', 'inclineWalk', 'walkIntervals', 'longWalk'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}<div class="small muted">${LEVEL_NAMES[level(id)]}${S.best[id] ? ` · best ${S.best[id]}${EX[id].type === 'reps' ? ' reps' : 's'}` : ''}</div></td><td>${['🌱', '🌿', '🌳', '🐉'][level(id)]}</td></tr>`).join('')}
+    ${['row', 'curl', 'ohExt', 'rdl', 'lateralRaise', 'fly', 'shrug'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}</td><td>${weightOf(id)} lb</td></tr>`).join('')}
   </table></div>
   <div class="card"><b>Recent workouts</b>${S.sessions.slice(-8).reverse().map(s => `<div class="summary-line"><span>${fmtDate(s.date)} · ${s.single ? EX[s.single].name : s.plan === 'T' ? '🚶 Treadmill' : PLANS[s.plan] ? PLANS[s.plan].name : s.plan}${s.completed ? '' : ' <span class="muted">(partial)</span>'}</span><b>+${s.xp} XP</b></div>`).join('') || '<p class="small muted">No workouts yet. Today is a great day to start.</p>'}</div>`;
   $('#test').onclick = () => startTest(false);
@@ -688,7 +740,7 @@ const restSecs = ex => S.settings.rest || ex.rest || 60;
 const burstName = (r, L) => L >= 2 ? (r % 2 ? 'Doorway press' : 'Towel pull') : 'Doorway press or towel pull';
 
 function buildSteps(planKey, single) {
-  const plan = single ? { name: EX[single].name, icon: EX[single].icon, items: [[single]] } : planKey === 'T' ? treadPlan(dkey()) : PLANS[planKey];
+  const plan = single ? { name: EX[single].name, icon: EX[single].icon, items: [[single]] } : planFor(planKey);
   const steps = [];
   for (const [id, ro] of plan.items) {
     if (id === 'warmup' && !S.settings.warmup) continue;
@@ -724,7 +776,7 @@ function exSteps(id, ro) {
         if (r === 1 && j === 0) out.push({ kind: 'ready', id, secs: 6, label: EX[m].name, round: r, rounds: lv.rounds });
         out.push({ kind: 'work', id, move: m, secs: lv.work, round: r, rounds: lv.rounds, mi: j });
         const last = j === ex.moves.length - 1;
-        if (!last) out.push({ kind: 'rest', id, secs: lv.rest, round: r, rounds: lv.rounds, next: `Next: ${EX[ex.moves[j + 1]].name}` });
+        if (!last) { if (lv.rest > 0) out.push({ kind: 'rest', id, secs: lv.rest, round: r, rounds: lv.rounds, next: `Next: ${EX[ex.moves[j + 1]].name}` }); }
         else if (r < lv.rounds) out.push({ kind: 'rest', id, secs: ex.roundRest || 60, round: r, rounds: lv.rounds, next: `Round ${r + 1}` });
       });
     }
@@ -1000,8 +1052,8 @@ function finishWorkout(completed) {
   const ids = Object.keys(P.results);
   const counts = !P.single;
   const sess = { date: k, plan: P.single ? 'single' : P.planKey, single: P.single || null, completed: completed && counts, mins, xp: P.xp, results: P.results, at: new Date().toISOString() };
-  const isCardio = P.planKey === 'T';
-  const firstToday = isCardio ? !cardioDone(k) : !doneOn(k);
+  const isCardio = isExtra(P.planKey);
+  const firstToday = isCardio ? !extraDone(k, P.planKey) : !doneOn(k);
   let bonus = 0;
   if (sess.completed) { S.sessions.push(sess); if (firstToday) bonus = isCardio ? 25 : 50 + Math.min(50, streak() * 5); }
   else if (ids.length) S.sessions.push(sess);
