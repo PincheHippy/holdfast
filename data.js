@@ -5,18 +5,18 @@ const EX = {
   warmup: {
     name: "Warm-up", icon: "🔥", type: "flow", muscles: "Wrists · shoulders · hips",
     steps: [
-      { name: "Arm circles", secs: 30, cue: "Big circles, 15 forward then 15 back." },
-      { name: "Wrist rolls & rocks", secs: 30, cue: "Hands on the floor, gently rock forward and back over your wrists." },
-      { name: "Cat–cow", secs: 30, cue: "On hands and knees, round your back up, then let it sag. Slow and smooth." },
-      { name: "Bodyweight squats", secs: 30, cue: "Easy squats to wake up the legs. Breathe." }
+      { name: "Arm circles", secs: 15, cue: "Big circles, forward then back." },
+      { name: "Wrist rolls & rocks", secs: 15, cue: "Hands on the floor, gently rock forward and back over your wrists." },
+      { name: "Cat–cow", secs: 15, cue: "On hands and knees, round your back up, then let it sag. Slow and smooth." },
+      { name: "Bodyweight squats", secs: 15, cue: "Easy squats to wake up the legs. Breathe." }
     ],
-    cues: ["Two easy minutes so your wrists and shoulders are ready for push-ups and handstands."],
+    cues: ["One easy minute so your wrists and shoulders are ready for push-ups and handstands."],
     mistakes: [], videos: []
   },
 
   tyson: {
     name: "Mike Tyson Push-Up", icon: "🥊", type: "reps", muscles: "Chest · shoulders · triceps · core · lats",
-    rest: 75,
+    rest: 60,
     levels: [
       { v: "Knee push-up into a short pike", sets: 3, lo: 6, hi: 8 },
       { v: "Floor version, feet on the floor", sets: 3, lo: 8, hi: 10 },
@@ -36,7 +36,7 @@ const EX = {
 
   pushHold: {
     name: "Push-Up Hold", icon: "💪", type: "hold", muscles: "Chest · shoulders · triceps · core",
-    rest: 60,
+    rest: 45,
     levels: [
       { v: "On your knees, chest a fist off the floor", secs: 20 },
       { v: "Full push-up, chest a fist off the floor", secs: 25 },
@@ -56,7 +56,7 @@ const EX = {
 
   split: {
     name: "Split Squat Hold", icon: "🦵", type: "hold2", muscles: "Quads · glutes · hips",
-    rest: 60, switchSecs: 10,
+    rest: 40, switchSecs: 10,
     levels: [
       { v: "Hold a wall or chair for balance", secs: 20 },
       { v: "No support, back knee just above the floor", secs: 25 },
@@ -75,7 +75,7 @@ const EX = {
 
   lsit: {
     name: "L-Sit (chairs)", icon: "🪑", type: "hold", muscles: "Abs · shoulders · triceps · hip flexors",
-    rest: 60,
+    rest: 45,
     levels: [
       { v: "Feet on floor, push until weight comes off them", secs: 10 },
       { v: "Tuck L-sit (knees to chest)", secs: 12 },
@@ -113,7 +113,7 @@ const EX = {
 
   hollow: {
     name: "Hollow Body Hold", icon: "🍌", type: "hold", muscles: "Abs · core",
-    rest: 45,
+    rest: 40,
     levels: [
       { v: "Tucked: knees bent, arms by your chest", secs: 20 },
       { v: "Legs straight, arms by your sides", secs: 25 },
@@ -133,7 +133,7 @@ const EX = {
 
   handstand: {
     name: "Wall Handstand", icon: "🤸", type: "hold", muscles: "Shoulders · triceps · core",
-    rest: 60,
+    rest: 45,
     levels: [
       { v: "Feet on a chair, hips over hands (pike)", secs: 15 },
       { v: "Wall walk: feet partway up the wall", secs: 15 },
@@ -153,7 +153,7 @@ const EX = {
 
   row: {
     name: "DB Bent-Over Row", icon: "🏋️", type: "weights", muscles: "Lats · mid back",
-    rest: 75, sets: 3, lo: 8, hi: 12, step: 5, startWeight: 20,
+    rest: 60, sets: 3, lo: 8, hi: 12, step: 5, startWeight: 20,
     cues: [
       "Hinge at the hips, flat back, chest over the dumbbells.",
       "Pull the dumbbells to your hips, elbows close to your body.",
@@ -166,7 +166,7 @@ const EX = {
 
   fly: {
     name: "DB Reverse Fly", icon: "🦅", type: "weights", muscles: "Upper back · rear delts",
-    rest: 60, sets: 3, lo: 10, hi: 15, step: 2.5, startWeight: 10,
+    rest: 45, sets: 3, lo: 10, hi: 15, step: 2.5, startWeight: 10,
     cues: [
       "Hinge forward, soft bend in the elbows, palms facing each other.",
       "Lift the dumbbells out to the sides, leading with your elbows.",
@@ -179,7 +179,7 @@ const EX = {
 
   shrug: {
     name: "DB Shrug", icon: "🏔️", type: "weights", muscles: "Traps · neck",
-    rest: 60, sets: 3, lo: 10, hi: 15, step: 5, startWeight: 30,
+    rest: 45, sets: 3, lo: 10, hi: 15, step: 5, startWeight: 30,
     cues: [
       "Stand tall, dumbbells at your sides.",
       "Lift your shoulders straight UP toward your ears. Don't roll them.",
@@ -250,7 +250,7 @@ const EX = {
   /* ---------- calisthenics from zero ---------- */
   auRow: {
     name: "Australian Row", icon: "🚣", type: "reps", muscles: "Back · biceps (pull-up builder)",
-    rest: 60,
+    rest: 45,
     levels: [
       { v: "Body upright: high bar or table edge, feet close", sets: 2, lo: 5, hi: 10 },
       { v: "Walk feet forward: body at about 45°", sets: 2, lo: 8, hi: 10 },
@@ -269,7 +269,7 @@ const EX = {
 
   benchSquat: {
     name: "Bench Squat → Pistol", icon: "🪜", type: "reps", muscles: "Quads · glutes · balance",
-    rest: 60,
+    rest: 45,
     levels: [
       { v: "Stand up from a bench or chair, no hands", sets: 2, lo: 8, hi: 10 },
       { v: "Barely touch the seat, stand right back up", sets: 2, lo: 10, hi: 12 },
@@ -335,12 +335,12 @@ const EX = {
   milCircuit: {
     name: "Military Circuit", icon: "🪖", type: "circuit", muscles: "Full body · conditioning",
     moves: ["hrpu", "airSquat", "squatThrust", "climber", "plank"],
-    roundRest: 60,
+    roundRest: 45,
     levels: [
-      { v: "2 rounds · 20 s on / 40 s off", work: 20, rest: 40, rounds: 2 },
-      { v: "3 rounds · 30 s on / 30 s off", work: 30, rest: 30, rounds: 3 },
-      { v: "3 rounds · 40 s on / 20 s off", work: 40, rest: 20, rounds: 3 },
-      { v: "4 rounds · 45 s on / 15 s off", work: 45, rest: 15, rounds: 4 }
+      { v: "2 rounds · 20 s on / 30 s off", work: 20, rest: 30, rounds: 2 },
+      { v: "2 rounds · 30 s on / 25 s off", work: 30, rest: 25, rounds: 2 },
+      { v: "3 rounds · 30 s on / 20 s off", work: 30, rest: 20, rounds: 3 },
+      { v: "3 rounds · 35 s on / 15 s off", work: 35, rest: 15, rounds: 3 }
     ],
     cues: ["Hand-release push-ups, air squats, step-back squat thrusts, mountain climbers, plank.", "Steady pace. Count your reps each round and try to match them.", "Low impact: step, don't jump."],
     mistakes: ["Sprinting the first round and dying after.", "Sloppy form when tired."],
@@ -397,15 +397,18 @@ function intervals(n, mph, inc, label = "Brisk") {
 
 /* Day plans. item: [exerciseId, rounds override?] */
 const PLANS = {
-  A: { name: "Push & Legs", icon: "🥊", blurb: "Tyson push-ups, the big holds, then an incline walk.", items: [["warmup"], ["tyson"], ["pushHold", 4], ["split", 4], ["benchSquat"], ["lsit", 4], ["inclineWalk"]] },
-  B: { name: "Back & Bands", icon: "🏋️", blurb: "Two-dumbbell V-taper back + band shoulder & core work.", items: [["warmup"], ["row"], ["auRow"], ["fly"], ["shrug"], ["facePull"], ["pullApart"], ["pallof"]] },
-  C: { name: "Power & Core", icon: "⚡", blurb: "All-out bursts, hollow body, handstand, treadmill intervals.", items: [["warmup"], ["burst"], ["hollow", 4], ["handstand", 4], ["walkIntervals"]] },
-  M: { name: "Military Day", icon: "🪖", blurb: "Army-style circuit, 4 for the Core, incline walk.", items: [["warmup"], ["milCircuit"], ["armyCore"], ["inclineWalk"]] },
-  L: { name: "Long Walk & Core", icon: "🌄", blurb: "Easy zone-2 walk and the Army core routine.", items: [["longWalk"], ["armyCore"]] },
+  A: { name: "Push & Legs", icon: "🥊", blurb: "Tyson push-ups, push-up hold, split squat hold, bench squat.", items: [["warmup"], ["tyson", 2], ["pushHold", 3], ["split", 2], ["benchSquat"]] },
+  B: { name: "Back & Bands", icon: "🏋️", blurb: "Dumbbell row, Australian row, face pull, Pallof press.", items: [["warmup"], ["row"], ["auRow"], ["facePull", 2], ["pallof", 2]] },
+  C: { name: "Power & Core", icon: "⚡", blurb: "All-out bursts, hollow body, handstand, L-sit.", items: [["warmup"], ["burst"], ["hollow", 3], ["handstand", 3], ["lsit", 3]] },
+  S: { name: "Back & Shoulders", icon: "🦅", blurb: "Dumbbell row, reverse fly, shrug, band pull-apart.", items: [["warmup"], ["row"], ["fly", 2], ["shrug", 2], ["pullApart", 2]] },
+  M: { name: "Military Day", icon: "🪖", blurb: "Army-style circuit: push-ups, squats, squat thrusts, climbers, plank.", items: [["warmup"], ["milCircuit"]] },
+  L: { name: "Army Core", icon: "🎖️", blurb: "Short Sunday: the Army's 4 for the Core.", items: [["armyCore"]] },
   X: { name: "Express", icon: "⏱️", blurb: "Five-minute busy-day version. Medium effort.", items: [["pushHold", 1], ["split", 1], ["burst"]], easy: true }
 };
 /* Sunday..Saturday */
-const WEEK = ["L", "A", "B", "C", "A", "B", "M"];
+const WEEK = ["L", "A", "B", "C", "A", "S", "M"];
+/* Separate treadmill session suggested for each day (Sunday..Saturday) */
+const CARDIO = ["longWalk", "inclineWalk", "inclineWalk", "walkIntervals", "inclineWalk", "inclineWalk", "inclineWalk"];
 const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const RANKS = ["Deckhand", "Able Seaman", "Bosun's Mate", "Bosun", "Quartermaster", "First Mate", "Captain", "Commodore", "Admiral", "Legend of the Seven Seas"];

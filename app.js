@@ -135,7 +135,10 @@ function addXP(n) {
   if (after > before) setTimeout(() => modal(`<div class="levelup"><div class="emoji">⚓</div><h2>Rank up!</h2><p>You're now <b style="color:var(--green)">${RANKS[after]}</b>.</p></div>`, [{ label: 'Aye!', cls: 'primary' }]), 400);
 }
 const planKeyFor = k => S.overrides[k] || WEEK[parseKey(k).getDay()];
-const doneOn = k => S.sessions.some(s => s.date === k && s.completed);
+const doneOn = k => S.sessions.some(s => s.date === k && s.completed && s.plan !== 'T');
+const cardioDone = k => S.sessions.some(s => s.date === k && s.completed && s.plan === 'T');
+const cardioFor = k => CARDIO[parseKey(k).getDay()];
+const treadPlan = k => { const id = cardioFor(k); return { name: 'Treadmill', icon: EX[id].icon, blurb: EX[id].name, items: [[id]], cardio: true }; };
 function streak() {
   let k = dkey(); if (!doneOn(k)) k = addDays(k, -1);
   let n = 0; while (doneOn(k)) { n++; k = addDays(k, -1); }
@@ -376,7 +379,8 @@ function renderWelcome() {
   </div>
   <div class="card">
     <h3>The week</h3>
-    ${['A', 'B', 'C', 'M', 'L'].map(k => `<div class="row" style="margin:6px 0"><span style="font-size:22px">${PLANS[k].icon}</span><div><b>${PLANS[k].name}</b><div class="small muted">${WEEK.map((w, i) => w === k ? DAY_SHORT[i] : null).filter(Boolean).join(' · ')} — ${PLANS[k].blurb}</div></div></div>`).join('')}
+    ${['A', 'B', 'C', 'S', 'M', 'L'].map(k => `<div class="row" style="margin:6px 0"><span style="font-size:22px">${PLANS[k].icon}</span><div><b>${PLANS[k].name}</b><div class="small muted">${WEEK.map((w, i) => w === k ? DAY_SHORT[i] : null).filter(Boolean).join(' · ')} — ${PLANS[k].blurb}</div></div></div>`).join('')}
+    <div class="small muted" style="margin-top:6px">Each main routine is about 10–15 minutes. The treadmill is a separate session you can do any time of day.</div>
   </div>
   <div class="card warnbox">
     <h3 style="color:var(--warn)">Stay safe</h3>
@@ -414,6 +418,13 @@ function estMinutes(planKey) {
   let s = 0; steps.forEach(st => { s += st.secs || (st.kind === 'reps' || st.kind === 'weights' ? 45 : st.kind === 'intro' ? 20 : 0); });
   return Math.max(5, Math.round(s / 60));
 }
+function treadCard(k, pre) {
+  const id = cardioFor(k), done = cardioDone(k);
+  return `<div class="card"><div class="row between"><div><b>🚶 Treadmill</b> <span class="small muted">separate session</span>
+      <div class="small muted">${EX[id].name} · ${exDetail(id)}</div></div>
+    ${pre ? '' : done ? '<span class="done-badge">✅ Done</span>' : '<button class="btn small primary" id="goT">▶ Start</button>'}</div>
+    ${done && !pre ? '<button class="btn small block" id="goT">Go again</button>' : ''}</div>`;
+}
 function renderPreStart() {
   const s = S.startDate, pk = planKeyFor(s), plan = PLANS[pk], days = daysBetween(dkey(), s);
   view.innerHTML = `
@@ -428,8 +439,9 @@ function renderPreStart() {
         <div class="ex" data-open="${id}"><div class="ico">${EX[id].icon}</div><div><div class="nm">${EX[id].name}</div><div class="dt">${exDetail(id, r)}</div></div><div class="go">›</div></div>`).join('')}
     </div>
   </div>
+  ${treadCard(s, true)}
   <div class="card"><b>Before day 1</b><ul class="cues small">
-    <li>Gear check: dumbbells, a resistance band with a door anchor, two sturdy chairs, a towel, and the treadmill.</li>
+    <li>Gear check: dumbbells, a resistance band with a door anchor, a sturdy table or low bar for rows, a bench or chair, and a towel.</li>
     <li>Weigh in first thing on day 1, after the bathroom and before eating.</li>
     <li>Watch the demo videos for ${plan.name} tonight (tap any move above).</li>
   </ul></div>`;
@@ -460,6 +472,7 @@ function renderToday() {
       <button class="btn small" style="flex:1" id="swap">🔀 Swap workout</button>
     </div>
   </div>
+  ${treadCard(k, false)}
   ${habitsCard()}
   ${['none', 'partial'].includes(healthState()) && !S.health.hideBanner ? `<div class="card"><div class="row between"><div><b>❤️ Link Samsung Health</b><div class="small muted">Send workouts & weigh-ins, pull in your steps.</div></div>
     <div class="row" style="gap:6px"><button class="btn small" id="hcHide">Later</button><button class="btn small primary" id="hcLink">Link</button></div></div></div>` : ''}
@@ -472,9 +485,10 @@ function renderToday() {
   </div>
   <p class="small muted" style="text-align:center">Make the last 5 seconds of every long hold a real fight (7/10). Every burst is a 10.</p>`;
   $('#go').onclick = () => startWorkout(pk);
+  const gt = $('#goT'); if (gt) gt.onclick = () => startWorkout('T');
   const ex = $('#express'); if (ex) ex.onclick = () => startWorkout('X');
   $('#swap').onclick = () => modal(`<h3>Swap today's workout</h3><p class="small muted">Changes today only.</p>
-    ${['A', 'B', 'C', 'M', 'L', 'X'].map(p => `<button class="btn block" data-swap="${p}">${PLANS[p].icon} ${PLANS[p].name}</button>`).join('')}`, [{ label: 'Cancel' }]);
+    ${['A', 'B', 'C', 'S', 'M', 'L', 'X'].map(p => `<button class="btn block" data-swap="${p}">${PLANS[p].icon} ${PLANS[p].name}</button>`).join('')}`, [{ label: 'Cancel' }]);
   const t = $('#test'); if (t) t.onclick = () => startTest(false);
   const hl = $('#hcLink'); if (hl) hl.onclick = () => health.connect();
   const hh = $('#hcHide'); if (hh) hh.onclick = () => { S.health.hideBanner = true; save(); render(); };
@@ -561,7 +575,7 @@ function renderProgress() {
     ${['tyson', 'pushHold', 'split', 'benchSquat', 'lsit', 'hollow', 'handstand', 'auRow', 'facePull', 'pallof', 'milCircuit', 'armyCore', 'inclineWalk', 'walkIntervals', 'longWalk'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}<div class="small muted">${LEVEL_NAMES[level(id)]}${S.best[id] ? ` · best ${S.best[id]}${EX[id].type === 'reps' ? ' reps' : 's'}` : ''}</div></td><td>${['🌱', '🌿', '🌳', '🐉'][level(id)]}</td></tr>`).join('')}
     ${['row', 'fly', 'shrug'].map(id => `<tr><td>${EX[id].icon} ${EX[id].name}</td><td>${weightOf(id)} lb</td></tr>`).join('')}
   </table></div>
-  <div class="card"><b>Recent workouts</b>${S.sessions.slice(-8).reverse().map(s => `<div class="summary-line"><span>${fmtDate(s.date)} · ${s.single ? EX[s.single].name : PLANS[s.plan] ? PLANS[s.plan].name : s.plan}${s.completed ? '' : ' <span class="muted">(partial)</span>'}</span><b>+${s.xp} XP</b></div>`).join('') || '<p class="small muted">No workouts yet. Today is a great day to start.</p>'}</div>`;
+  <div class="card"><b>Recent workouts</b>${S.sessions.slice(-8).reverse().map(s => `<div class="summary-line"><span>${fmtDate(s.date)} · ${s.single ? EX[s.single].name : s.plan === 'T' ? '🚶 Treadmill' : PLANS[s.plan] ? PLANS[s.plan].name : s.plan}${s.completed ? '' : ' <span class="muted">(partial)</span>'}</span><b>+${s.xp} XP</b></div>`).join('') || '<p class="small muted">No workouts yet. Today is a great day to start.</p>'}</div>`;
   $('#test').onclick = () => startTest(false);
 }
 function testChart() {
@@ -674,7 +688,7 @@ const restSecs = ex => S.settings.rest || ex.rest || 60;
 const burstName = (r, L) => L >= 2 ? (r % 2 ? 'Doorway press' : 'Towel pull') : 'Doorway press or towel pull';
 
 function buildSteps(planKey, single) {
-  const plan = single ? { name: EX[single].name, icon: EX[single].icon, items: [[single]] } : PLANS[planKey];
+  const plan = single ? { name: EX[single].name, icon: EX[single].icon, items: [[single]] } : planKey === 'T' ? treadPlan(dkey()) : PLANS[planKey];
   const steps = [];
   for (const [id, ro] of plan.items) {
     if (id === 'warmup' && !S.settings.warmup) continue;
@@ -986,18 +1000,20 @@ function finishWorkout(completed) {
   const ids = Object.keys(P.results);
   const counts = !P.single;
   const sess = { date: k, plan: P.single ? 'single' : P.planKey, single: P.single || null, completed: completed && counts, mins, xp: P.xp, results: P.results, at: new Date().toISOString() };
-  const firstToday = !doneOn(k);
+  const isCardio = P.planKey === 'T';
+  const firstToday = isCardio ? !cardioDone(k) : !doneOn(k);
   let bonus = 0;
-  if (sess.completed) { S.sessions.push(sess); if (firstToday) bonus = 50 + Math.min(50, streak() * 5); }
+  if (sess.completed) { S.sessions.push(sess); if (firstToday) bonus = isCardio ? 25 : 50 + Math.min(50, streak() * 5); }
   else if (ids.length) S.sessions.push(sess);
   sess.xp += bonus;
 
   /* level-up suggestions and weight bumps */
   const ups = [], notes = [];
+  const plannedSets = id => P.steps.filter(s => (s.kind === 'reps' || s.kind === 'weights') && s.id === id).length;
   for (const id of ids) {
     const ex = EX[id], r = P.results[id];
     if (ex.type === 'weights') {
-      if (r.sets.length >= ex.sets && r.sets.every(n => n >= ex.hi)) {
+      if (r.sets.length >= plannedSets(id) && r.sets.every(n => n >= ex.hi)) {
         const nw = (r.weight || weightOf(id)) + ex.step; S.weights[id] = nw;
         notes.push(`📈 ${ex.name}: you hit ${ex.hi} on every set. Next time: <b>${nw} lb</b>.`);
       }
@@ -1006,7 +1022,7 @@ function finishWorkout(completed) {
     if (!ex.levels || ex.type === 'burst' || P.easy) continue;
     const L = r.level, lv = ex.levels[L];
     let clean = false;
-    if (ex.type === 'reps') clean = r.sets.length >= lv.sets && r.sets.every(n => n >= lv.hi);
+    if (ex.type === 'reps') clean = r.sets.length >= plannedSets(id) && r.sets.every(n => n >= lv.hi);
     else if (ex.type === 'circuit' || ex.type === 'cardio') {
       const planned = P.steps.filter(s => (s.kind === 'work' || s.kind === 'cardio') && s.id === id).length;
       clean = r.full && (r.done || 0) >= planned;

@@ -1,5 +1,5 @@
-/* Hold Fast offline cache (6a298f29d4) */
-const CACHE = 'holdfast-6a298f29d4';
+/* Hold Fast offline cache (fbc16ee7e6) */
+const CACHE = 'holdfast-fbc16ee7e6';
 const FILES = ["./", "anchor.png", "app.js", "data.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "index.html", "manifest.webmanifest", "phrases.js", "portal.png", "style.css", "voice.bin", "voice/index.js"];
 self.addEventListener('install', e => {
   // cache: 'reload' skips the browser's HTTP cache so a new version never picks up stale files
